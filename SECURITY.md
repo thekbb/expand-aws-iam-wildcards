@@ -15,6 +15,13 @@ instead of opening a public issue.
 
 We'll respond within 48 hours and work with you to understand and address the issue.
 
+## Workflow Dependencies
+
+Use a release tag with a GitHub Actions dependency lockfile in the repository
+that runs your workflow. The lockfile records the exact action commit and source
+repository identity. Review lockfile changes as part of dependency updates.
+[Workflow lockfile setup](README.md#version-pinning)
+
 ## Pull Request Trust Boundary
 
 Pull-request filenames and diff text are untrusted data. The action reads them
@@ -41,11 +48,11 @@ when pull-request diff analysis remains incomplete after fallback retrieval.
 
 ## Hosted End-to-End Test
 
-The end-to-end workflow is manual-only and runs only from `main`. Its single
-job receives only `contents: write` and `pull-requests: write` through the
-short-lived `GITHUB_TOKEN`. It does not execute fork code or use a PAT. Every
-run creates a uniquely named draft fixture pull request, then closes the pull
-request and deletes its branch in an `always()` cleanup step.
+The end-to-end workflow runs on demand from `main` in the dedicated fixture
+repository. Its job uses a short-lived `GITHUB_TOKEN` with `contents: write`
+and `pull-requests: write` in that repository. Each run creates a draft fixture
+pull request for the test, then closes it and deletes its branch in an
+`always()` cleanup step. [Integration test procedure](CONTRIBUTING.md#integration-test)
 
 ## Release Verification
 

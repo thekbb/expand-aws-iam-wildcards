@@ -72,7 +72,7 @@ workflow `uses:` references. GitHub runs the commits recorded in
 Install the GitHub CLI extension with an authenticated `gh`:
 
 ```bash
-gh extension install github/gh-actions-lock --pin v0.4.1
+gh extension install github/gh-actions-lock --pin v0.5.1
 ```
 
 After adding, removing, or changing a workflow or action reference, regenerate
@@ -83,12 +83,12 @@ gh actions-lock
 gh actions-lock --verify
 ```
 
-Review and commit the generated lockfile with the workflow changes; do not edit
-it by hand. `gh actions-lock --verify-local` provides an offline coverage check,
-while `--verify` also verifies the locked commits against upstream repositories.
-The Workflow Lint workflow runs `--verify` on pull requests and pushes to `main`.
-The existing Dependabot GitHub Actions configuration updates action versions and
-their lockfile entries together.
+Review and commit the generated lockfile with the workflow changes.
+`gh actions-lock --verify-local` provides an offline coverage check, while
+`--verify` also verifies the locked commits against upstream repositories.
+GitHub validates locked dependencies at runtime. The **Require lockfile** policy
+blocks targeted workflows that have no entry in the lockfile. Dependabot updates
+action versions and lockfile entries together for onboarded workflows.
 
 See GitHub's [workflow lockfile documentation](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies)
 for details.

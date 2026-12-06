@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED]
 
+### Changed
+
+- Document workflow dependency lockfiles for consumers and maintainers.
+- Use GitHub's runtime lockfile validation and keep the CLI verifier available
+  for local checks.
+
 ## [2.3.0] - 2026-11-10
 
 ### Changed

@@ -37,11 +37,12 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - uses: thekbb/expand-aws-iam-wildcards@v2.1.0
+      - uses: thekbb/expand-aws-iam-wildcards@v2.3.0
 ```
 
-No checkout step or repository secret is needed. Use `pull_request`, not
-`pull_request_target`, and grant `pull-requests: write` only to this job.
+No checkout step or repository secret is needed. Use `pull_request`, grant
+`pull-requests: write` only to this job, and generate a
+[workflow dependency lockfile](#version-pinning).
 
 ## What gets commented
 
@@ -108,7 +109,7 @@ This is not a policy parser. It does not:
 ### Terraform only
 
 ```yaml
-- uses: thekbb/expand-aws-iam-wildcards@v2.1.0
+- uses: thekbb/expand-aws-iam-wildcards@v2.3.0
   with:
     file-patterns: '**/*.tf,**/*.tf.json'
 ```
@@ -116,7 +117,7 @@ This is not a policy parser. It does not:
 ### CloudFormation only
 
 ```yaml
-- uses: thekbb/expand-aws-iam-wildcards@v2.1.0
+- uses: thekbb/expand-aws-iam-wildcards@v2.3.0
   with:
     file-patterns: '**/*.yaml,**/*.yml,**/*.json'
 ```
@@ -148,26 +149,24 @@ action list is written to the workflow run logs.
 
 ## Version pinning
 
-For most repositories, use an exact semantic release such as `@v2.1.0` and
-enable Dependabot for GitHub Actions. Releases in this repository are
-[immutable][immutable-releases] starting with `v1.2.1`, while semantic version
-references remain eligible for [Dependabot alerts and updates][dependabot-alerts].
+Use an exact release tag such as `@v2.3.0` and commit a GitHub Actions dependency
+lockfile at `.github/workflows/actions.lock` in the repository that runs your
+workflow. GitHub runs the commits recorded in that file. Version releases in
+this repository are [immutable][immutable-releases] starting with `v1.2.1`.
 
-A full 40-character commit SHA is the strongest direct pin, but GitHub does not
-currently provide Dependabot security alerts for SHA-pinned Actions. SHA users
-must monitor advisories another way. This is the second-best way to consume the
-action. Add a semantic version comment after the SHA, so
-Dependabot can keep the human-readable version up to date.
+From your repository root, run these commands with an authenticated GitHub CLI.
 
-For `v2.0.0`, that looks like:
-
-```yaml
-- uses: thekbb/expand-aws-iam-wildcards@3f24ae0bed4f39f34f68e0da355e6c1180c83cb6 # v2.0.0
+```bash
+gh extension install github/gh-actions-lock
+gh actions-lock
 ```
 
-Use `@v2` when you deliberately want the latest compatible release without a
-workflow-file update. The signed major tag moves only after the corresponding
-release is verified, published, and immutable.
+Review and commit the generated lockfile with your workflow changes. Run
+`gh actions-lock` again when you add a workflow or change an action reference.
+[GitHub's workflow lockfile guide][workflow-lockfiles]
+
+This Dependabot configuration updates action versions and lockfile entries in
+the same pull request for workflows already in the lockfile.
 
 ```yaml
 # .github/dependabot.yml
@@ -202,7 +201,7 @@ release commit, immutable release, and `dist/index.js` build attestation:
 ```bash
 gpg --import keys/release-signing-key.asc
 gh auth status
-./verify-release.sh --tag v2.1.0
+./verify-release.sh --tag v2.3.0
 ```
 
 The approved release-key fingerprint is:
@@ -227,7 +226,7 @@ package metadata and bundled at build time.
 
 <!-- markdownlint-disable MD013 -->
 [artifact-attestations]: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations
-[dependabot-alerts]: https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts#limitations
 [immutable-releases]: https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases
 [verify-release-integrity]: https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verify-release-integrity
+[workflow-lockfiles]: https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies
 <!-- markdownlint-enable MD013 -->
