@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Refresh the bundled AWS IAM action catalog to `@cloud-copilot/iam-data@0.22.202611281`.
+- Update npm and GitHub Actions dependencies.
 - Document workflow dependency lockfiles for consumers and maintainers.
 - Use GitHub's runtime lockfile validation and keep the CLI verifier available
   for local checks.
