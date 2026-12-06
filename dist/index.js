@@ -35982,6 +35982,7 @@ function withCurrentCommentMarker(body) {
 const SERVICE_DOC_SLUGS = {
     "a2c": "a2c",
     "a4b": "a4b",
+    "abuse": "abuse",
     "access-analyzer": "accessanalyzer",
     "account": "account",
     "account-access": "account-access",
@@ -35990,6 +35991,7 @@ const SERVICE_DOC_SLUGS = {
     "aco-automation": "compute-optimizer-automation",
     "action-recommendations": "action-recommendations",
     "activate": "activate",
+    "agent-discovery": "agent-discovery",
     "agent-registry": "agent-registry",
     "agentaccess-mcp": "agentaccess-mcp",
     "aidevops": "devops-agent",
@@ -35998,9 +36000,12 @@ const SERVICE_DOC_SLUGS = {
     "airflow-serverless": "mwaa-serverless",
     "amplify": "amplify",
     "amplifybackend": "amplifybackend",
+    "amplifygen3": "amplifygen3",
     "amplifyuibuilder": "amplifyuibuilder",
     "aoss": "opensearchserverless",
+    "apex": "apex",
     "apigateway": "apigatewayv2",
+    "apiportal": "apiportal",
     "app-integrations": "appintegrations",
     "appconfig": "appconfig",
     "appfabric": "appfabric",
@@ -36040,6 +36045,7 @@ const SERVICE_DOC_SLUGS = {
     "batch": "batch",
     "bcm-dashboards": "bcm-dashboards",
     "bcm-data-exports": "bcm-data-exports",
+    "bcm-data-hub": "bcm-data-hub",
     "bcm-pricing-calculator": "bcm-pricing-calculator",
     "bcm-recommended-actions": "bcm-recommended-actions",
     "bedrock": "bedrock",
@@ -36282,6 +36288,7 @@ const SERVICE_DOC_SLUGS = {
     "opsworks-cm": "opsworks-cm",
     "organizations": "organizations",
     "osis": "osis",
+    "osm": "osm",
     "outposts": "outposts",
     "panorama": "panorama",
     "partnercentral": "partner-central",
@@ -36431,6 +36438,7 @@ const SERVICE_DOC_SLUGS = {
     "wisdom": "q-in-connect",
     "workdocs": "workdocs",
     "worklink": "worklink",
+    "workload-telemetry": "workload-telemetry",
     "workmail": "workmail",
     "workmailmessageflow": "workmailmessageflow",
     "workspaces": "workspaces",
@@ -37453,6 +37461,9 @@ const IAM_ACTIONS = [
     "a4b:UpdateProfile",
     "a4b:UpdateRoom",
     "a4b:UpdateSkillGroup",
+    "abuse:CreateAbuseReport",
+    "abuse:GetAbuseReportStatus",
+    "abuse:ListAbuseReportStatuses",
     "access-analyzer:ApplyArchiveRule",
     "access-analyzer:CancelPolicyGeneration",
     "access-analyzer:CheckAccessNotGranted",
@@ -37589,6 +37600,7 @@ const IAM_ACTIONS = [
     "aco-automation:AssociateAccounts",
     "aco-automation:CreateAutomationRule",
     "aco-automation:DeleteAutomationRule",
+    "aco-automation:DeleteOrganizationEnrollmentConfiguration",
     "aco-automation:DisassociateAccounts",
     "aco-automation:GetAutomationEvent",
     "aco-automation:GetAutomationRule",
@@ -37600,9 +37612,12 @@ const IAM_ACTIONS = [
     "aco-automation:ListAutomationRulePreview",
     "aco-automation:ListAutomationRulePreviewSummaries",
     "aco-automation:ListAutomationRules",
+    "aco-automation:ListOrganizationEnrollmentConfigurations",
+    "aco-automation:ListOrganizationalUnits",
     "aco-automation:ListRecommendedActionSummaries",
     "aco-automation:ListRecommendedActions",
     "aco-automation:ListTagsForResource",
+    "aco-automation:PutOrganizationEnrollmentConfiguration",
     "aco-automation:RollbackAutomationEvent",
     "aco-automation:StartAutomationEvent",
     "aco-automation:TagResource",
@@ -37618,17 +37633,26 @@ const IAM_ACTIONS = [
     "activate:GetMemberInfo",
     "activate:GetProgram",
     "activate:PutMemberInfo",
+    "agent-discovery:SearchPublicRecords",
+    "agent-registry:AssociatePublisher",
+    "agent-registry:CompleteRegistryRecordTokenAuth",
+    "agent-registry:CreatePublisher",
     "agent-registry:CreateRegistry",
     "agent-registry:CreateRegistryRecord",
+    "agent-registry:DeletePublisher",
     "agent-registry:DeleteRegistry",
     "agent-registry:DeleteRegistryRecord",
     "agent-registry:DeleteResourcePolicy",
+    "agent-registry:DisassociatePublisher",
     "agent-registry:GetDiscoverableRegistryRecord",
+    "agent-registry:GetPublisher",
     "agent-registry:GetRegistry",
     "agent-registry:GetRegistryRecord",
     "agent-registry:GetResourcePolicy",
     "agent-registry:InvokeRegistryMcp",
     "agent-registry:ListDiscoverableRegistryRecords",
+    "agent-registry:ListPublisherAssociations",
+    "agent-registry:ListPublishers",
     "agent-registry:ListRegistries",
     "agent-registry:ListRegistryRecords",
     "agent-registry:ListTagsForResource",
@@ -37637,12 +37661,17 @@ const IAM_ACTIONS = [
     "agent-registry:SubmitRegistryRecordForApproval",
     "agent-registry:TagResource",
     "agent-registry:UntagResource",
+    "agent-registry:UpdatePublisherAssociationApprovalStatus",
     "agent-registry:UpdateRegistry",
     "agent-registry:UpdateRegistryRecord",
     "agent-registry:UpdateRegistryRecordStatus",
+    "agent-registry:ValidatePublisher",
     "agentaccess-mcp:CallForwardedTool",
     "agentaccess-mcp:CheckConnectionStatus",
+    "agentaccess-mcp:CloseSession",
     "agentaccess-mcp:DoubleClick",
+    "agentaccess-mcp:ExecuteSequence",
+    "agentaccess-mcp:GetCurrentUser",
     "agentaccess-mcp:GetScreenshot",
     "agentaccess-mcp:GetSessionInfo",
     "agentaccess-mcp:HoldKey",
@@ -37657,11 +37686,18 @@ const IAM_ACTIONS = [
     "agentaccess-mcp:MovePointer",
     "agentaccess-mcp:RightClick",
     "agentaccess-mcp:Scroll",
+    "agentaccess-mcp:SwitchUser",
     "agentaccess-mcp:ToggleAppSwitcher",
     "agentaccess-mcp:TripleClick",
     "agentaccess-mcp:TypeText",
+    "agentaccess-mcp:Wait",
     "aidevops:AllowVendedLogDeliveryForResource",
     "aidevops:AssociateService",
+    "aidevops:BatchCreateAccessProfileAssignment",
+    "aidevops:BatchDeleteAccessProfileAssignment",
+    "aidevops:BatchDeleteAccessProfileEntitlement",
+    "aidevops:BatchPutAccessProfileEntitlement",
+    "aidevops:CreateAccessProfile",
     "aidevops:CreateAccessToken",
     "aidevops:CreateAgentSpace",
     "aidevops:CreateAsset",
@@ -37672,6 +37708,7 @@ const IAM_ACTIONS = [
     "aidevops:CreateOneTimeLoginSession",
     "aidevops:CreatePrivateConnection",
     "aidevops:CreateTrigger",
+    "aidevops:DeleteAccessProfile",
     "aidevops:DeleteAgentSpace",
     "aidevops:DeleteAsset",
     "aidevops:DeleteAssetFile",
@@ -37687,6 +37724,7 @@ const IAM_ACTIONS = [
     "aidevops:DiscoverTopology",
     "aidevops:EnableOperatorApp",
     "aidevops:EndChatForCase",
+    "aidevops:GetAccessProfile",
     "aidevops:GetAccessToken",
     "aidevops:GetAccountUsage",
     "aidevops:GetAgentSpace",
@@ -37696,14 +37734,22 @@ const IAM_ACTIONS = [
     "aidevops:GetAssociation",
     "aidevops:GetBacklogTask",
     "aidevops:GetCatalogCapability",
+    "aidevops:GetChat",
+    "aidevops:GetKnowledgeGraph",
     "aidevops:GetKnowledgeItem",
     "aidevops:GetOperatorApp",
+    "aidevops:GetPlan",
     "aidevops:GetRecommendation",
     "aidevops:GetService",
     "aidevops:GetTrigger",
     "aidevops:InitiateChatForCase",
+    "aidevops:ListAccessProfileAssignments",
+    "aidevops:ListAccessProfileEntitlements",
+    "aidevops:ListAccessProfiles",
     "aidevops:ListAccessTokens",
+    "aidevops:ListAgentSpaceMetrics",
     "aidevops:ListAgentSpaces",
+    "aidevops:ListAssetChanges",
     "aidevops:ListAssetFiles",
     "aidevops:ListAssetTypes",
     "aidevops:ListAssetVersions",
@@ -37732,14 +37778,18 @@ const IAM_ACTIONS = [
     "aidevops:SearchAssets",
     "aidevops:SearchServiceAccessibleResource",
     "aidevops:SendMessage",
+    "aidevops:StopPlan",
     "aidevops:TagResource",
     "aidevops:UntagResource",
+    "aidevops:UpdateAccessProfile",
+    "aidevops:UpdateAccessProfilesOrder",
     "aidevops:UpdateAgentSpace",
     "aidevops:UpdateApprovalAction",
     "aidevops:UpdateAsset",
     "aidevops:UpdateAssetFile",
     "aidevops:UpdateAssociation",
     "aidevops:UpdateBacklogTask",
+    "aidevops:UpdateChat",
     "aidevops:UpdateGoal",
     "aidevops:UpdateKnowledgeItem",
     "aidevops:UpdateOperatorAppIdpConfig",
@@ -37780,6 +37830,7 @@ const IAM_ACTIONS = [
     "aiops:UpdateInvestigationGroup",
     "aiops:UpdateReport",
     "aiops:ValidateInvestigationGroup",
+    "airflow-serverless:CreateAirflowUiUrl",
     "airflow-serverless:CreateWorkflow",
     "airflow-serverless:DeleteWorkflow",
     "airflow-serverless:GetTaskInstance",
@@ -37880,6 +37931,95 @@ const IAM_ACTIONS = [
     "amplifybackend:UpdateBackendConfig",
     "amplifybackend:UpdateBackendJob",
     "amplifybackend:UpdateBackendStorage",
+    "amplifygen3:AcceptForkPullRequestDeployment",
+    "amplifygen3:AllowVendedLogDeliveryForResource",
+    "amplifygen3:AssociateWebACL",
+    "amplifygen3:CancelGradualRollout",
+    "amplifygen3:Connect",
+    "amplifygen3:CreateApp",
+    "amplifygen3:CreateDeployment",
+    "amplifygen3:CreateDomainAssociation",
+    "amplifygen3:CreateEnvironment",
+    "amplifygen3:CreateIntegrationConfiguration",
+    "amplifygen3:CreateIntegrationConnection",
+    "amplifygen3:CreateNetworkConnector",
+    "amplifygen3:CreateSourceUpload",
+    "amplifygen3:DeleteAlias",
+    "amplifygen3:DeleteApp",
+    "amplifygen3:DeleteBackendFromApp",
+    "amplifygen3:DeleteBranch",
+    "amplifygen3:DeleteDeployment",
+    "amplifygen3:DeleteDomainAssociation",
+    "amplifygen3:DeleteEnvironment",
+    "amplifygen3:DeleteEnvironmentVariables",
+    "amplifygen3:DeleteGitConnection",
+    "amplifygen3:DeleteIdentityProviderConfig",
+    "amplifygen3:DeleteIntegrationConfiguration",
+    "amplifygen3:DeleteIntegrationConnection",
+    "amplifygen3:DeleteNetworkConnector",
+    "amplifygen3:DeleteSourceUpload",
+    "amplifygen3:DisableAccessControl",
+    "amplifygen3:DisassociateWebACL",
+    "amplifygen3:EnableAccessControl",
+    "amplifygen3:GetAccessControl",
+    "amplifygen3:GetAlias",
+    "amplifygen3:GetApiKey",
+    "amplifygen3:GetApp",
+    "amplifygen3:GetBranch",
+    "amplifygen3:GetDeployment",
+    "amplifygen3:GetDomainAssociation",
+    "amplifygen3:GetDomainConnectUrl",
+    "amplifygen3:GetEnvironment",
+    "amplifygen3:GetEnvironmentsForNetworkConnector",
+    "amplifygen3:GetFile",
+    "amplifygen3:GetFolder",
+    "amplifygen3:GetIdentityProviderConfig",
+    "amplifygen3:GetIntegrationConfiguration",
+    "amplifygen3:GetIntegrationConnection",
+    "amplifygen3:GetNetworkConnector",
+    "amplifygen3:GetRestoreWindow",
+    "amplifygen3:GetSourceUpload",
+    "amplifygen3:GetWebACLForResource",
+    "amplifygen3:ListAccessControls",
+    "amplifygen3:ListAliases",
+    "amplifygen3:ListApiKeys",
+    "amplifygen3:ListApps",
+    "amplifygen3:ListBranches",
+    "amplifygen3:ListDeploymentsForApp",
+    "amplifygen3:ListDeploymentsForEnvironment",
+    "amplifygen3:ListDomainAssociationsForAccount",
+    "amplifygen3:ListDomainAssociationsForApp",
+    "amplifygen3:ListEnvironmentVariables",
+    "amplifygen3:ListEnvironments",
+    "amplifygen3:ListGitBranches",
+    "amplifygen3:ListGitConnections",
+    "amplifygen3:ListIntegrationConfigurations",
+    "amplifygen3:ListIntegrationConnections",
+    "amplifygen3:ListIntegrationTypes",
+    "amplifygen3:ListNetworkConnectors",
+    "amplifygen3:ListPlanViolations",
+    "amplifygen3:ListRepositories",
+    "amplifygen3:ListResourcesForWebACL",
+    "amplifygen3:ListSourceUploads",
+    "amplifygen3:ListTagsForResource",
+    "amplifygen3:PutEnvironmentVariables",
+    "amplifygen3:PutIdentityProviderConfig",
+    "amplifygen3:ResetCache",
+    "amplifygen3:RestoreBranch",
+    "amplifygen3:ResumeBackend",
+    "amplifygen3:RevokeApiKey",
+    "amplifygen3:RotateIdentityProviderSecret",
+    "amplifygen3:StartAuthorizationFlow",
+    "amplifygen3:StartCacheRevalidation",
+    "amplifygen3:TagResource",
+    "amplifygen3:UntagResource",
+    "amplifygen3:UpdateAccessControl",
+    "amplifygen3:UpdateAliasRouting",
+    "amplifygen3:UpdateApp",
+    "amplifygen3:UpdateDomainAssociation",
+    "amplifygen3:UpdateEnvironment",
+    "amplifygen3:UpdateIntegrationConfiguration",
+    "amplifygen3:UpdateNetworkConnector",
     "amplifyuibuilder:CreateComponent",
     "amplifyuibuilder:CreateForm",
     "amplifyuibuilder:CreateTheme",
@@ -37966,6 +38106,9 @@ const IAM_ACTIONS = [
     "aoss:UpdateSecurityConfig",
     "aoss:UpdateSecurityPolicy",
     "aoss:UpdateVpcEndpoint",
+    "apex:GetStatistics",
+    "apex:GetStatisticsTimeSeries",
+    "apex:Search",
     "apigateway:AddCertificateToDomain",
     "apigateway:CreateAccessAssociation",
     "apigateway:CreatePortal",
@@ -38010,6 +38153,52 @@ const IAM_ACTIONS = [
     "apigateway:UpdateProductRestEndpointPage",
     "apigateway:UpdateRestApiPolicy",
     "apigateway:UpdateRoutingRule",
+    "apiportal:AssociateManagedApis",
+    "apiportal:CreateManagedApi",
+    "apiportal:CreatePortal",
+    "apiportal:CreatePortalPreview",
+    "apiportal:CreateProduct",
+    "apiportal:CreateProductApiPage",
+    "apiportal:CreateProductPage",
+    "apiportal:DeleteDiscoveryConfiguration",
+    "apiportal:DeleteManagedApi",
+    "apiportal:DeleteOrganizationDiscoveryConfiguration",
+    "apiportal:DeletePortal",
+    "apiportal:DeleteProduct",
+    "apiportal:DeleteProductApiPage",
+    "apiportal:DeleteProductPage",
+    "apiportal:DeleteProductSharingPolicy",
+    "apiportal:DisassociateManagedApis",
+    "apiportal:GetApiInventoryItem",
+    "apiportal:GetDiscoveryConfiguration",
+    "apiportal:GetManagedApi",
+    "apiportal:GetOrganizationDiscoveryConfiguration",
+    "apiportal:GetPortal",
+    "apiportal:GetProduct",
+    "apiportal:GetProductApiPage",
+    "apiportal:GetProductPage",
+    "apiportal:GetProductSharingPolicy",
+    "apiportal:ListApiInventoryItems",
+    "apiportal:ListDiscoveryStatuses",
+    "apiportal:ListManagedApiEvents",
+    "apiportal:ListManagedApis",
+    "apiportal:ListPortals",
+    "apiportal:ListProductApiPages",
+    "apiportal:ListProductPages",
+    "apiportal:ListProducts",
+    "apiportal:ListTagsForResource",
+    "apiportal:PutDiscoveryConfiguration",
+    "apiportal:PutOrganizationDiscoveryConfiguration",
+    "apiportal:PutProductSharingPolicy",
+    "apiportal:StartDiscovery",
+    "apiportal:StopDiscovery",
+    "apiportal:TagResource",
+    "apiportal:UntagResource",
+    "apiportal:UpdatePortal",
+    "apiportal:UpdatePortalPublishStatus",
+    "apiportal:UpdateProduct",
+    "apiportal:UpdateProductApiPage",
+    "apiportal:UpdateProductPage",
     "app-integrations:CreateApplication",
     "app-integrations:CreateApplicationAssociation",
     "app-integrations:CreateDataIntegration",
@@ -38465,6 +38654,7 @@ const IAM_ACTIONS = [
     "appstream:UpdateDirectoryConfig",
     "appstream:UpdateEntitlement",
     "appstream:UpdateFleet",
+    "appstream:UpdateImageBuilder",
     "appstream:UpdateImagePermissions",
     "appstream:UpdateStack",
     "appstream:UpdateThemeForStack",
@@ -38740,7 +38930,6 @@ const IAM_ACTIONS = [
     "assurance:DeleteProject",
     "assurance:DeregisterOrganizationDelegatedAdmin",
     "assurance:DisableFramework",
-    "assurance:DownloadEvidence",
     "assurance:EnableFramework",
     "assurance:GetAnnotation",
     "assurance:GetAssessment",
@@ -38758,6 +38947,7 @@ const IAM_ACTIONS = [
     "assurance:GetInvitation",
     "assurance:GetPermissionSet",
     "assurance:GetProject",
+    "assurance:GetResourceActivitiesQueryResults",
     "assurance:GetTask",
     "assurance:ListAssessmentAnnotations",
     "assurance:ListAssessmentJournalRecords",
@@ -38781,7 +38971,6 @@ const IAM_ACTIONS = [
     "assurance:ListPermissionSetAssignments",
     "assurance:ListPermissionSets",
     "assurance:ListProjects",
-    "assurance:ListResourcesForControl",
     "assurance:ListTagsForResource",
     "assurance:ListTaskHistory",
     "assurance:ListTasks",
@@ -38793,7 +38982,7 @@ const IAM_ACTIONS = [
     "assurance:RevokePermissionSet",
     "assurance:StartAssessment",
     "assurance:StartAssessmentReportExport",
-    "assurance:StartResourceDiscovery",
+    "assurance:StartResourceActivitiesQuery",
     "assurance:TagResource",
     "assurance:UntagResource",
     "assurance:UpdateAnnotation",
@@ -38807,8 +38996,6 @@ const IAM_ACTIONS = [
     "assurance:UpdatePermissionSet",
     "assurance:UpdateProject",
     "assurance:UpdateTask",
-    "assurance:UploadEvidence",
-    "assurance:VendConnectionAccessToken",
     "athena:BatchGetNamedQuery",
     "athena:BatchGetPreparedStatement",
     "athena:BatchGetQueryExecution",
@@ -38820,12 +39007,14 @@ const IAM_ACTIONS = [
     "athena:CreateNotebook",
     "athena:CreatePreparedStatement",
     "athena:CreatePresignedNotebookUrl",
+    "athena:CreateSystemTableConfiguration",
     "athena:CreateWorkGroup",
     "athena:DeleteCapacityReservation",
     "athena:DeleteDataCatalog",
     "athena:DeleteNamedQuery",
     "athena:DeleteNotebook",
     "athena:DeletePreparedStatement",
+    "athena:DeleteSystemTableConfiguration",
     "athena:DeleteWorkGroup",
     "athena:ExportNotebook",
     "athena:GetCalculationExecution",
@@ -38852,6 +39041,7 @@ const IAM_ACTIONS = [
     "athena:GetSession",
     "athena:GetSessionEndpoint",
     "athena:GetSessionStatus",
+    "athena:GetSystemTableConfiguration",
     "athena:GetTable",
     "athena:GetTableMetadata",
     "athena:GetTables",
@@ -38870,6 +39060,7 @@ const IAM_ACTIONS = [
     "athena:ListPreparedStatements",
     "athena:ListQueryExecutions",
     "athena:ListSessions",
+    "athena:ListSystemTableStatuses",
     "athena:ListTableMetadata",
     "athena:ListTagsForResource",
     "athena:ListWorkGroups",
@@ -38889,6 +39080,7 @@ const IAM_ACTIONS = [
     "athena:UpdateNotebook",
     "athena:UpdateNotebookMetadata",
     "athena:UpdatePreparedStatement",
+    "athena:UpdateSystemTableConfiguration",
     "athena:UpdateWorkGroup",
     "auditmanager:AssociateAssessmentReportEvidenceFolder",
     "auditmanager:BatchAssociateAssessmentReportEvidence",
@@ -39122,6 +39314,7 @@ const IAM_ACTIONS = [
     "aws-marketplace-management:viewReports",
     "aws-marketplace-management:viewSettings",
     "aws-marketplace-management:viewSupport",
+    "aws-marketplace:AcceptAgreementApproval",
     "aws-marketplace:AcceptAgreementApprovalRequest",
     "aws-marketplace:AcceptAgreementCancellationRequest",
     "aws-marketplace:AcceptAgreementPaymentRequest",
@@ -39135,8 +39328,10 @@ const IAM_ACTIONS = [
     "aws-marketplace:CancelAgreementRequest",
     "aws-marketplace:CancelChangeSet",
     "aws-marketplace:CreateAgreementRequest",
+    "aws-marketplace:CreateDataSubscription",
     "aws-marketplace:CreatePrivateMarketplaceRequests",
     "aws-marketplace:CreateVerificationEvidence",
+    "aws-marketplace:DeleteDataSubscription",
     "aws-marketplace:DeleteResourcePolicy",
     "aws-marketplace:DescribeAgreement",
     "aws-marketplace:DescribeAssessment",
@@ -39146,14 +39341,21 @@ const IAM_ACTIONS = [
     "aws-marketplace:DescribePrivateMarketplaceRequests",
     "aws-marketplace:DescribeProcurementSystemConfiguration",
     "aws-marketplace:DisassociateProductsFromPrivateMarketplace",
+    "aws-marketplace:GetAgreementApproval",
     "aws-marketplace:GetAgreementApprovalRequest",
     "aws-marketplace:GetAgreementCancellationRequest",
+    "aws-marketplace:GetAgreementContacts",
     "aws-marketplace:GetAgreementEntitlements",
     "aws-marketplace:GetAgreementPaymentRequest",
     "aws-marketplace:GetAgreementRequest",
+    "aws-marketplace:GetAgreementRequestApprovalPlans",
+    "aws-marketplace:GetAgreementRequestTerms",
     "aws-marketplace:GetAgreementTerms",
     "aws-marketplace:GetBillingAdjustmentRequest",
     "aws-marketplace:GetBuyerDashboard",
+    "aws-marketplace:GetDataSubscription",
+    "aws-marketplace:GetDeploymentConfiguration",
+    "aws-marketplace:GetDeploymentConfigurationJob",
     "aws-marketplace:GetEntitlements",
     "aws-marketplace:GetInvoiceSubmissionTask",
     "aws-marketplace:GetIssuedTaxInvoice",
@@ -39164,10 +39366,12 @@ const IAM_ACTIONS = [
     "aws-marketplace:GetProduct",
     "aws-marketplace:GetResourcePolicy",
     "aws-marketplace:GetSellerDashboard",
+    "aws-marketplace:GetSellerReportingData",
     "aws-marketplace:GetTaxComplianceProfile",
     "aws-marketplace:GetVerification",
     "aws-marketplace:GetVerificationEvidence",
     "aws-marketplace:ListAgreementApprovalRequests",
+    "aws-marketplace:ListAgreementApprovals",
     "aws-marketplace:ListAgreementCancellationRequests",
     "aws-marketplace:ListAgreementCharges",
     "aws-marketplace:ListAgreementInvoiceLineItems",
@@ -39177,11 +39381,14 @@ const IAM_ACTIONS = [
     "aws-marketplace:ListBillingAdjustmentRequests",
     "aws-marketplace:ListBuilds",
     "aws-marketplace:ListChangeSets",
+    "aws-marketplace:ListDataSubscriptions",
+    "aws-marketplace:ListDeploymentConfigurationJobs",
     "aws-marketplace:ListEntities",
     "aws-marketplace:ListEntitlementDetails",
     "aws-marketplace:ListFulfillmentOptions",
     "aws-marketplace:ListInvoiceSubmissionTasks",
     "aws-marketplace:ListIssuedTaxInvoices",
+    "aws-marketplace:ListListingAttributes",
     "aws-marketplace:ListPayables",
     "aws-marketplace:ListPrivateListings",
     "aws-marketplace:ListPrivateMarketplaceRequests",
@@ -39196,6 +39403,7 @@ const IAM_ACTIONS = [
     "aws-marketplace:PutProcurementSystemConfiguration",
     "aws-marketplace:PutResourcePolicy",
     "aws-marketplace:RegisterUsage",
+    "aws-marketplace:RejectAgreementApproval",
     "aws-marketplace:RejectAgreementApprovalRequest",
     "aws-marketplace:RejectAgreementCancellationRequest",
     "aws-marketplace:RejectAgreementPaymentRequest",
@@ -39205,8 +39413,11 @@ const IAM_ACTIONS = [
     "aws-marketplace:SearchListings",
     "aws-marketplace:SendAgreementCancellationRequest",
     "aws-marketplace:SendAgreementPaymentRequest",
+    "aws-marketplace:StartAgreementApprovals",
+    "aws-marketplace:StartAssessment",
     "aws-marketplace:StartBuild",
     "aws-marketplace:StartChangeSet",
+    "aws-marketplace:StartDeploymentConfigurationJob",
     "aws-marketplace:StartInvoiceSubmissionTask",
     "aws-marketplace:StartTaxComplianceProfileChangeTask",
     "aws-marketplace:StartVerification",
@@ -39509,6 +39720,20 @@ const IAM_ACTIONS = [
     "bcm-data-exports:TagResource",
     "bcm-data-exports:UntagResource",
     "bcm-data-exports:UpdateExport",
+    "bcm-data-hub:CancelQueryExecution",
+    "bcm-data-hub:CreateDataset",
+    "bcm-data-hub:DeleteDataset",
+    "bcm-data-hub:GetDataset",
+    "bcm-data-hub:GetDatasetSchema",
+    "bcm-data-hub:GetQueryExecution",
+    "bcm-data-hub:GetQueryExecutionResults",
+    "bcm-data-hub:ListDatasets",
+    "bcm-data-hub:ListQueryExecutions",
+    "bcm-data-hub:ListTagsForResource",
+    "bcm-data-hub:StartQueryExecution",
+    "bcm-data-hub:TagResource",
+    "bcm-data-hub:UntagResource",
+    "bcm-data-hub:UpdateDataset",
     "bcm-pricing-calculator:CreateBillEstimate",
     "bcm-pricing-calculator:CreateBillScenario",
     "bcm-pricing-calculator:CreateBillScenarioCommitmentModification",
@@ -39524,6 +39749,7 @@ const IAM_ACTIONS = [
     "bcm-pricing-calculator:GetBillEstimate",
     "bcm-pricing-calculator:GetBillScenario",
     "bcm-pricing-calculator:GetPreferences",
+    "bcm-pricing-calculator:GetUsageLinesEstimatedCost",
     "bcm-pricing-calculator:GetWorkloadEstimate",
     "bcm-pricing-calculator:ListBillEstimateCommitments",
     "bcm-pricing-calculator:ListBillEstimateInputCommitmentModifications",
@@ -39603,6 +39829,7 @@ const IAM_ACTIONS = [
     "bedrock-agentcore:DeleteConsentPortal",
     "bedrock-agentcore:DeleteDataset",
     "bedrock-agentcore:DeleteDatasetExamples",
+    "bedrock-agentcore:DeleteDatasetGeneration",
     "bedrock-agentcore:DeleteEvaluator",
     "bedrock-agentcore:DeleteEvent",
     "bedrock-agentcore:DeleteGateway",
@@ -39634,6 +39861,8 @@ const IAM_ACTIONS = [
     "bedrock-agentcore:GatewayListResourcesForWebACL",
     "bedrock-agentcore:GetABTest",
     "bedrock-agentcore:GetAgentCard",
+    "bedrock-agentcore:GetAgentInsight",
+    "bedrock-agentcore:GetAgentInsightStore",
     "bedrock-agentcore:GetAgentRuntime",
     "bedrock-agentcore:GetAgentRuntimeEndpoint",
     "bedrock-agentcore:GetApiKeyCredentialProvider",
@@ -39648,6 +39877,7 @@ const IAM_ACTIONS = [
     "bedrock-agentcore:GetConfigurationBundleVersion",
     "bedrock-agentcore:GetConsentPortal",
     "bedrock-agentcore:GetDataset",
+    "bedrock-agentcore:GetDatasetGeneration",
     "bedrock-agentcore:GetEvaluator",
     "bedrock-agentcore:GetEvent",
     "bedrock-agentcore:GetGateway",
@@ -39695,9 +39925,12 @@ const IAM_ACTIONS = [
     "bedrock-agentcore:InvokeGateway",
     "bedrock-agentcore:InvokeHarness",
     "bedrock-agentcore:InvokeRegistryMcp",
+    "bedrock-agentcore:InvokeWebAnswer",
     "bedrock-agentcore:InvokeWebSearch",
     "bedrock-agentcore:ListABTests",
     "bedrock-agentcore:ListActors",
+    "bedrock-agentcore:ListAgentInsightStores",
+    "bedrock-agentcore:ListAgentInsights",
     "bedrock-agentcore:ListAgentRuntimeEndpoints",
     "bedrock-agentcore:ListAgentRuntimeVersions",
     "bedrock-agentcore:ListAgentRuntimeVersionsByCapacityProvider",
@@ -39714,6 +39947,7 @@ const IAM_ACTIONS = [
     "bedrock-agentcore:ListConfigurationBundles",
     "bedrock-agentcore:ListConsentPortals",
     "bedrock-agentcore:ListDatasetExamples",
+    "bedrock-agentcore:ListDatasetGenerations",
     "bedrock-agentcore:ListDatasetVersions",
     "bedrock-agentcore:ListDatasets",
     "bedrock-agentcore:ListEvaluators",
@@ -39763,6 +39997,7 @@ const IAM_ACTIONS = [
     "bedrock-agentcore:StartBatchEvaluation",
     "bedrock-agentcore:StartBrowserSession",
     "bedrock-agentcore:StartCodeInterpreterSession",
+    "bedrock-agentcore:StartDatasetGeneration",
     "bedrock-agentcore:StartMemoryExtractionJob",
     "bedrock-agentcore:StartPolicyGeneration",
     "bedrock-agentcore:StartRecommendation",
@@ -39775,6 +40010,8 @@ const IAM_ACTIONS = [
     "bedrock-agentcore:TagResource",
     "bedrock-agentcore:UntagResource",
     "bedrock-agentcore:UpdateABTest",
+    "bedrock-agentcore:UpdateAgentInsight",
+    "bedrock-agentcore:UpdateAgentInsightStore",
     "bedrock-agentcore:UpdateAgentRuntime",
     "bedrock-agentcore:UpdateAgentRuntimeEndpoint",
     "bedrock-agentcore:UpdateApiKeyCredentialProvider",
@@ -39848,6 +40085,7 @@ const IAM_ACTIONS = [
     "bedrock:AgenticRetrieveStream",
     "bedrock:AllowVendedLogDeliveryForResource",
     "bedrock:ApplyGuardrail",
+    "bedrock:ArchiveProject",
     "bedrock:AssociateAgentCollaborator",
     "bedrock:AssociateAgentKnowledgeBase",
     "bedrock:AssociateThirdPartyKnowledgeBase",
@@ -39890,6 +40128,7 @@ const IAM_ACTIONS = [
     "bedrock:CreateModelEvaluationJob",
     "bedrock:CreateModelImportJob",
     "bedrock:CreateModelInvocationJob",
+    "bedrock:CreateProject",
     "bedrock:CreatePrompt",
     "bedrock:CreatePromptRouter",
     "bedrock:CreatePromptVersion",
@@ -39897,6 +40136,7 @@ const IAM_ACTIONS = [
     "bedrock:CreateRetrievalInstruction",
     "bedrock:CreateRetrievalInstructionVersion",
     "bedrock:CreateSession",
+    "bedrock:DeleteAccountDataRetentionStorage",
     "bedrock:DeleteAgent",
     "bedrock:DeleteAgentActionGroup",
     "bedrock:DeleteAgentAlias",
@@ -39925,6 +40165,8 @@ const IAM_ACTIONS = [
     "bedrock:DeleteMarketplaceModelAgreement",
     "bedrock:DeleteMarketplaceModelEndpoint",
     "bedrock:DeleteModelInvocationLoggingConfiguration",
+    "bedrock:DeleteOrganizationDataRetentionStorage",
+    "bedrock:DeleteProjectDataRetentionStorage",
     "bedrock:DeletePrompt",
     "bedrock:DeletePromptRouter",
     "bedrock:DeleteProvisionedModelThroughput",
@@ -39939,6 +40181,7 @@ const IAM_ACTIONS = [
     "bedrock:ExportAutomatedReasoningPolicyVersion",
     "bedrock:GenerateQuery",
     "bedrock:GetAccountDataRetention",
+    "bedrock:GetAccountDataRetentionStorage",
     "bedrock:GetAdvancedPromptOptimizationJob",
     "bedrock:GetAgent",
     "bedrock:GetAgentActionGroup",
@@ -39992,12 +40235,19 @@ const IAM_ACTIONS = [
     "bedrock:GetModelImportJob",
     "bedrock:GetModelInvocationJob",
     "bedrock:GetModelInvocationLoggingConfiguration",
+    "bedrock:GetOrganizationDataRetentionStorage",
+    "bedrock:GetProject",
+    "bedrock:GetProjectDataRetentionStorage",
     "bedrock:GetPrompt",
     "bedrock:GetPromptRouter",
     "bedrock:GetProvisionedModelThroughput",
     "bedrock:GetResourcePolicy",
     "bedrock:GetRetrievalInstruction",
     "bedrock:GetSession",
+    "bedrock:GetTrustedAccessProgram",
+    "bedrock:GetTrustedAccessProgramAccountEnrollment",
+    "bedrock:GetTrustedAccessProgramOrganizationEnrollment",
+    "bedrock:GetTrustedAccessProgramProjectEnrollment",
     "bedrock:GetUseCaseForModelAccess",
     "bedrock:IngestKnowledgeBaseDocuments",
     "bedrock:InvokeAgent",
@@ -40057,6 +40307,7 @@ const IAM_ACTIONS = [
     "bedrock:ListModelEvaluationJobs",
     "bedrock:ListModelImportJobs",
     "bedrock:ListModelInvocationJobs",
+    "bedrock:ListProjects",
     "bedrock:ListPromptRouters",
     "bedrock:ListPrompts",
     "bedrock:ListProvisionedModelThroughputs",
@@ -40064,15 +40315,22 @@ const IAM_ACTIONS = [
     "bedrock:ListRetrievalInstructions",
     "bedrock:ListSessions",
     "bedrock:ListTagsForResource",
+    "bedrock:ListTrustedAccessPrograms",
     "bedrock:OptimizePrompt",
     "bedrock:PrepareAgent",
     "bedrock:PrepareFlow",
     "bedrock:PutAccountDataRetention",
+    "bedrock:PutAccountDataRetentionStorage",
     "bedrock:PutEnforcedGuardrailConfiguration",
     "bedrock:PutFoundationModelEntitlement",
     "bedrock:PutInvocationStep",
     "bedrock:PutModelInvocationLoggingConfiguration",
+    "bedrock:PutOrganizationDataRetentionStorage",
+    "bedrock:PutProjectDataRetentionStorage",
     "bedrock:PutResourcePolicy",
+    "bedrock:PutTrustedAccessProgramAccountEnrollment",
+    "bedrock:PutTrustedAccessProgramOrganizationEnrollment",
+    "bedrock:PutTrustedAccessProgramProjectEnrollment",
     "bedrock:PutUseCaseForModelAccess",
     "bedrock:RegisterMarketplaceModelEndpoint",
     "bedrock:RenderPrompt",
@@ -40083,6 +40341,9 @@ const IAM_ACTIONS = [
     "bedrock:StartAutomatedReasoningPolicyTestWorkflow",
     "bedrock:StartFlowExecution",
     "bedrock:StartIngestionJob",
+    "bedrock:StartTrustedAccessProgramAccountApplication",
+    "bedrock:StartTrustedAccessProgramOrganizationApplication",
+    "bedrock:StartTrustedAccessProgramProjectApplication",
     "bedrock:StopAdvancedPromptOptimizationJob",
     "bedrock:StopEvaluationJob",
     "bedrock:StopFlowExecution",
@@ -40109,6 +40370,7 @@ const IAM_ACTIONS = [
     "bedrock:UpdateGuardrail",
     "bedrock:UpdateKnowledgeBase",
     "bedrock:UpdateMarketplaceModelEndpoint",
+    "bedrock:UpdateProject",
     "bedrock:UpdatePrompt",
     "bedrock:UpdateProvisionedModelThroughput",
     "bedrock:UpdateRetrievalInstruction",
@@ -41069,7 +41331,9 @@ const IAM_ACTIONS = [
     "cloudformation:RecordHandlerProgress",
     "cloudformation:RegisterPublisher",
     "cloudformation:RegisterType",
+    "cloudformation:RemoveAlias",
     "cloudformation:RollbackStack",
+    "cloudformation:SetAlias",
     "cloudformation:SetStackPolicy",
     "cloudformation:SetTypeConfiguration",
     "cloudformation:SetTypeDefaultVersion",
@@ -41394,20 +41658,27 @@ const IAM_ACTIONS = [
     "cloudtrail:UpdateServiceLinkedChannel",
     "cloudtrail:UpdateTrail",
     "cloudwatch:AssumeAccessProfile",
+    "cloudwatch:BatchGetOmniSloReport",
     "cloudwatch:BatchGetServiceLevelIndicatorReport",
     "cloudwatch:BatchGetServiceLevelObjectiveBudgetReport",
     "cloudwatch:CallWithBearerToken",
+    "cloudwatch:CompleteExperimentRun",
     "cloudwatch:CreateAccessGrant",
     "cloudwatch:CreateAccessProfile",
     "cloudwatch:CreateAlert",
     "cloudwatch:CreateDomain",
     "cloudwatch:CreateDomainAccessGrantForOrganization",
     "cloudwatch:CreateDomainForOrganization",
+    "cloudwatch:CreateExperiment",
     "cloudwatch:CreateIngestionEndpoint",
     "cloudwatch:CreateIntegration",
+    "cloudwatch:CreateLookup",
+    "cloudwatch:CreateOmniAgentAsset",
     "cloudwatch:CreateOmniDashboard",
+    "cloudwatch:CreateOmniSlo",
     "cloudwatch:CreateOmniThread",
     "cloudwatch:CreateOneTimeDeepLinkCode",
+    "cloudwatch:CreateProvisioningRolesForOrganization",
     "cloudwatch:CreateResourceMetricsConfiguration",
     "cloudwatch:CreateServiceLevelObjective",
     "cloudwatch:CreateSpace",
@@ -41422,11 +41693,17 @@ const IAM_ACTIONS = [
     "cloudwatch:DeleteDomain",
     "cloudwatch:DeleteDomainAccessGrantForOrganization",
     "cloudwatch:DeleteDomainForOrganization",
+    "cloudwatch:DeleteExperiment",
+    "cloudwatch:DeleteExperimentRun",
     "cloudwatch:DeleteIngestionEndpoint",
     "cloudwatch:DeleteInsightRules",
     "cloudwatch:DeleteIntegration",
+    "cloudwatch:DeleteLookup",
+    "cloudwatch:DeleteMetricDataQueryDefinition",
     "cloudwatch:DeleteMetricStream",
+    "cloudwatch:DeleteOmniAgentAsset",
     "cloudwatch:DeleteOmniDashboard",
+    "cloudwatch:DeleteOmniSlo",
     "cloudwatch:DeleteOmniThread",
     "cloudwatch:DeletePipelineRule",
     "cloudwatch:DeleteResourceMetricsConfiguration",
@@ -41438,6 +41715,7 @@ const IAM_ACTIONS = [
     "cloudwatch:DescribeAlarmsForMetric",
     "cloudwatch:DescribeAnomalyDetectors",
     "cloudwatch:DescribeInsightRules",
+    "cloudwatch:DetectGroupOutliers",
     "cloudwatch:DisableAlarmActions",
     "cloudwatch:DisableInsightRules",
     "cloudwatch:EnableAlarmActions",
@@ -41456,16 +41734,23 @@ const IAM_ACTIONS = [
     "cloudwatch:GetDomain",
     "cloudwatch:GetDomainAccessGrantForOrganization",
     "cloudwatch:GetDomainForOrganization",
+    "cloudwatch:GetExperiment",
+    "cloudwatch:GetExperimentRun",
     "cloudwatch:GetIngestionEndpoint",
     "cloudwatch:GetInsightRuleReport",
     "cloudwatch:GetIntegration",
     "cloudwatch:GetIntelligenceConfiguration",
+    "cloudwatch:GetLookup",
     "cloudwatch:GetMetricData",
+    "cloudwatch:GetMetricDataQueryDefinition",
     "cloudwatch:GetMetricStatistics",
     "cloudwatch:GetMetricStream",
     "cloudwatch:GetMetricWidgetImage",
+    "cloudwatch:GetMonitoringAssessment",
     "cloudwatch:GetOTelEnrichment",
+    "cloudwatch:GetOmniAgentAsset",
     "cloudwatch:GetOmniDashboard",
+    "cloudwatch:GetOmniSlo",
     "cloudwatch:GetOmniThread",
     "cloudwatch:GetPreferences",
     "cloudwatch:GetProfileRecords",
@@ -41477,6 +41762,7 @@ const IAM_ACTIONS = [
     "cloudwatch:GetSpace",
     "cloudwatch:GetSpaceCredentials",
     "cloudwatch:GetSpaceCredentialsForOrganization",
+    "cloudwatch:GetSpaceDataAccess",
     "cloudwatch:GetTelemetryQueryResults",
     "cloudwatch:GetTopologyDiscoveryStatus",
     "cloudwatch:GetTopologyMap",
@@ -41488,16 +41774,27 @@ const IAM_ACTIONS = [
     "cloudwatch:ListAlarmMuteRules",
     "cloudwatch:ListAlertContributors",
     "cloudwatch:ListAlerts",
+    "cloudwatch:ListAnomalies",
     "cloudwatch:ListDashboards",
     "cloudwatch:ListDomainAccessGrantsForOrganization",
     "cloudwatch:ListDomains",
     "cloudwatch:ListEntitiesForMetric",
+    "cloudwatch:ListExperimentRuns",
+    "cloudwatch:ListExperiments",
     "cloudwatch:ListIngestionEndpoints",
+    "cloudwatch:ListIntegrationTargets",
     "cloudwatch:ListIntegrations",
+    "cloudwatch:ListLookups",
     "cloudwatch:ListManagedInsightRules",
+    "cloudwatch:ListMetricDataQueryDefinitions",
     "cloudwatch:ListMetricStreams",
     "cloudwatch:ListMetrics",
+    "cloudwatch:ListMonitoringAssessmentResults",
+    "cloudwatch:ListMonitoringAssessments",
+    "cloudwatch:ListObservations",
+    "cloudwatch:ListOmniAgentAssets",
     "cloudwatch:ListOmniDashboards",
+    "cloudwatch:ListOmniSlos",
     "cloudwatch:ListOmniThreads",
     "cloudwatch:ListServiceLevelObjectives",
     "cloudwatch:ListServices",
@@ -41512,12 +41809,14 @@ const IAM_ACTIONS = [
     "cloudwatch:PutAnomalyDetector",
     "cloudwatch:PutCompositeAlarm",
     "cloudwatch:PutDashboard",
+    "cloudwatch:PutExperimentRunResults",
     "cloudwatch:PutInsightRule",
     "cloudwatch:PutIntelligenceConfiguration",
     "cloudwatch:PutLogAlarm",
     "cloudwatch:PutManagedInsightRules",
     "cloudwatch:PutMetricAlarm",
     "cloudwatch:PutMetricData",
+    "cloudwatch:PutMetricDataQueryDefinition",
     "cloudwatch:PutMetricStream",
     "cloudwatch:PutPipelineRule",
     "cloudwatch:PutProfileRecords",
@@ -41525,11 +41824,14 @@ const IAM_ACTIONS = [
     "cloudwatch:QueryTraces",
     "cloudwatch:SearchPrincipals",
     "cloudwatch:SetAlarmState",
+    "cloudwatch:StartExperimentRun",
     "cloudwatch:StartMetricStreams",
+    "cloudwatch:StartMonitoringAssessment",
     "cloudwatch:StartOTelEnrichment",
     "cloudwatch:StartOmniThreadSession",
     "cloudwatch:StartTelemetryQuery",
     "cloudwatch:StartTelemetryQuerySession",
+    "cloudwatch:StopExperimentRun",
     "cloudwatch:StopMetricStreams",
     "cloudwatch:StopOTelEnrichment",
     "cloudwatch:StopTelemetryQuery",
@@ -41542,10 +41844,14 @@ const IAM_ACTIONS = [
     "cloudwatch:UpdateAlert",
     "cloudwatch:UpdateDomain",
     "cloudwatch:UpdateDomainForOrganization",
+    "cloudwatch:UpdateExperiment",
     "cloudwatch:UpdateIngestionEndpoint",
     "cloudwatch:UpdateIntegration",
+    "cloudwatch:UpdateLookup",
     "cloudwatch:UpdateOTelEnrichment",
+    "cloudwatch:UpdateOmniAgentAsset",
     "cloudwatch:UpdateOmniDashboard",
+    "cloudwatch:UpdateOmniSlo",
     "cloudwatch:UpdateOmniThread",
     "cloudwatch:UpdatePreferences",
     "cloudwatch:UpdateResourceMetricsConfiguration",
@@ -41806,6 +42112,7 @@ const IAM_ACTIONS = [
     "codeconnections:GetInstallationUrl",
     "codeconnections:GetRepositoryLink",
     "codeconnections:GetRepositorySyncStatus",
+    "codeconnections:GetResourcePolicy",
     "codeconnections:GetResourceSyncStatus",
     "codeconnections:GetSyncBlockerSummary",
     "codeconnections:GetSyncConfiguration",
@@ -42097,9 +42404,11 @@ const IAM_ACTIONS = [
     "cognito-idp:AdminListDevices",
     "cognito-idp:AdminListGroupsForUser",
     "cognito-idp:AdminListUserAuthEvents",
+    "cognito-idp:AdminListUserSessions",
     "cognito-idp:AdminRemoveUserFromGroup",
     "cognito-idp:AdminResetUserPassword",
     "cognito-idp:AdminRespondToAuthChallenge",
+    "cognito-idp:AdminRevokeUserSession",
     "cognito-idp:AdminSetUserMFAPreference",
     "cognito-idp:AdminSetUserPassword",
     "cognito-idp:AdminSetUserSettings",
@@ -42109,10 +42418,12 @@ const IAM_ACTIONS = [
     "cognito-idp:AdminUserGlobalSignOut",
     "cognito-idp:AssociateSoftwareToken",
     "cognito-idp:AssociateWebACL",
+    "cognito-idp:CancelPointInTimeRecovery",
     "cognito-idp:ChangePassword",
     "cognito-idp:ConfirmDevice",
     "cognito-idp:ConfirmForgotPassword",
     "cognito-idp:ConfirmSignUp",
+    "cognito-idp:CreateCIMDPolicy",
     "cognito-idp:CreateGroup",
     "cognito-idp:CreateIdentityProvider",
     "cognito-idp:CreateManagedLoginBranding",
@@ -42123,6 +42434,7 @@ const IAM_ACTIONS = [
     "cognito-idp:CreateUserPoolClient",
     "cognito-idp:CreateUserPoolDomain",
     "cognito-idp:CreateUserPoolReplica",
+    "cognito-idp:DeleteCIMDPolicy",
     "cognito-idp:DeleteGroup",
     "cognito-idp:DeleteIdentityProvider",
     "cognito-idp:DeleteManagedLoginBranding",
@@ -42135,9 +42447,11 @@ const IAM_ACTIONS = [
     "cognito-idp:DeleteUserPoolClientSecret",
     "cognito-idp:DeleteUserPoolDomain",
     "cognito-idp:DeleteUserPoolReplica",
+    "cognito-idp:DescribeCIMDPolicy",
     "cognito-idp:DescribeIdentityProvider",
     "cognito-idp:DescribeManagedLoginBranding",
     "cognito-idp:DescribeManagedLoginBrandingByClient",
+    "cognito-idp:DescribePointInTimeRecovery",
     "cognito-idp:DescribeResourceServer",
     "cognito-idp:DescribeRiskConfiguration",
     "cognito-idp:DescribeTerms",
@@ -42151,6 +42465,7 @@ const IAM_ACTIONS = [
     "cognito-idp:ForgotPassword",
     "cognito-idp:GetCSVHeader",
     "cognito-idp:GetClientToken",
+    "cognito-idp:GetDerivedToken",
     "cognito-idp:GetDevice",
     "cognito-idp:GetGroup",
     "cognito-idp:GetIdentityProviderByIdentifier",
@@ -42161,13 +42476,19 @@ const IAM_ACTIONS = [
     "cognito-idp:GetUICustomization",
     "cognito-idp:GetUser",
     "cognito-idp:GetUserAttributeVerificationCode",
+    "cognito-idp:GetUserPoolClientSessionConfiguration",
     "cognito-idp:GetUserPoolMfaConfig",
+    "cognito-idp:GetUserPoolSessionConfiguration",
     "cognito-idp:GetWebACLForResource",
     "cognito-idp:GlobalSignOut",
     "cognito-idp:InitiateAuth",
+    "cognito-idp:InitiatePointInTimeRecovery",
+    "cognito-idp:ListCIMDPolicies",
+    "cognito-idp:ListClientMetadataURLs",
     "cognito-idp:ListDevices",
     "cognito-idp:ListGroups",
     "cognito-idp:ListIdentityProviders",
+    "cognito-idp:ListPointInTimeRecoveries",
     "cognito-idp:ListResourceServers",
     "cognito-idp:ListResourcesForWebACL",
     "cognito-idp:ListTagsForResource",
@@ -42177,23 +42498,30 @@ const IAM_ACTIONS = [
     "cognito-idp:ListUserPoolClients",
     "cognito-idp:ListUserPoolReplicas",
     "cognito-idp:ListUserPools",
+    "cognito-idp:ListUserSessions",
     "cognito-idp:ListUsers",
     "cognito-idp:ListUsersInGroup",
     "cognito-idp:ResendConfirmationCode",
     "cognito-idp:RespondToAuthChallenge",
     "cognito-idp:RevokeToken",
+    "cognito-idp:RevokeUserSession",
     "cognito-idp:SetLogDeliveryConfiguration",
     "cognito-idp:SetRiskConfiguration",
     "cognito-idp:SetUICustomization",
     "cognito-idp:SetUserMFAPreference",
+    "cognito-idp:SetUserPoolClientSessionConfiguration",
     "cognito-idp:SetUserPoolMfaConfig",
+    "cognito-idp:SetUserPoolSessionConfiguration",
     "cognito-idp:SetUserSettings",
     "cognito-idp:SignUp",
+    "cognito-idp:StartPointInTimeRecovery",
     "cognito-idp:StartUserImportJob",
     "cognito-idp:StopUserImportJob",
     "cognito-idp:TagResource",
     "cognito-idp:UntagResource",
     "cognito-idp:UpdateAuthEventFeedback",
+    "cognito-idp:UpdateCIMDPolicy",
+    "cognito-idp:UpdateClientMetadataURLState",
     "cognito-idp:UpdateDeviceStatus",
     "cognito-idp:UpdateGroup",
     "cognito-idp:UpdateIdentityProvider",
@@ -42365,6 +42693,7 @@ const IAM_ACTIONS = [
     "compute-optimizer:GetRecommendationSummaries",
     "compute-optimizer:PutRecommendationPreferences",
     "compute-optimizer:UpdateEnrollmentStatus",
+    "config:AllowVendedLogDeliveryForResource",
     "config:AssociateResourceTypes",
     "config:BatchGetAggregateResourceConfig",
     "config:BatchGetResourceConfig",
@@ -42509,6 +42838,7 @@ const IAM_ACTIONS = [
     "connect-campaigns:UpdateCampaignSource",
     "connect:ActivateEvaluationForm",
     "connect:AdminGetEmergencyAccessToken",
+    "connect:ApproveTimeOff",
     "connect:AssociateAnalyticsDataSet",
     "connect:AssociateApprovedOrigin",
     "connect:AssociateBot",
@@ -42538,6 +42868,7 @@ const IAM_ACTIONS = [
     "connect:BatchGetFlowAssociation",
     "connect:BatchPutContact",
     "connect:BatchUpdateDataTableValue",
+    "connect:CancelTimeOff",
     "connect:ClaimPhoneNumber",
     "connect:CompleteAttachedFileUpload",
     "connect:CreateAgentStatus",
@@ -42571,6 +42902,7 @@ const IAM_ACTIONS = [
     "connect:CreateRule",
     "connect:CreateSecurityProfile",
     "connect:CreateTaskTemplate",
+    "connect:CreateTimeOff",
     "connect:CreateTrafficDistributionGroup",
     "connect:CreateUseCase",
     "connect:CreateUser",
@@ -42688,6 +43020,7 @@ const IAM_ACTIONS = [
     "connect:GetMetricDataV2",
     "connect:GetPromptFile",
     "connect:GetTaskTemplate",
+    "connect:GetTimeOff",
     "connect:GetTrafficDistribution",
     "connect:ImportPhoneNumber",
     "connect:ImportWorkspaceMedia",
@@ -42763,7 +43096,9 @@ const IAM_ACTIONS = [
     "connect:ListWorkspaces",
     "connect:MonitorContact",
     "connect:PauseContact",
+    "connect:PutTimeOffBalance",
     "connect:PutUserStatus",
+    "connect:RejectTimeOff",
     "connect:ReleasePhoneNumber",
     "connect:ReplicateInstance",
     "connect:ResumeContact",
@@ -42856,6 +43191,7 @@ const IAM_ACTIONS = [
     "connect:UpdateMetricContent",
     "connect:UpdateMetricMetadata",
     "connect:UpdateNotificationContent",
+    "connect:UpdateOutboundEmailContactMessage",
     "connect:UpdateParticipantAuthentication",
     "connect:UpdateParticipantRoleConfig",
     "connect:UpdatePhoneNumber",
@@ -43241,6 +43577,7 @@ const IAM_ACTIONS = [
     "datazone:CreateGroupProfile",
     "datazone:CreateListingChangeSet",
     "datazone:CreateNotebook",
+    "datazone:CreateNotificationPreference",
     "datazone:CreateProject",
     "datazone:CreateProjectMembership",
     "datazone:CreateProjectProfile",
@@ -43248,6 +43585,7 @@ const IAM_ACTIONS = [
     "datazone:CreateSubscriptionGrant",
     "datazone:CreateSubscriptionRequest",
     "datazone:CreateSubscriptionTarget",
+    "datazone:CreateUIConfiguration",
     "datazone:CreateUserProfile",
     "datazone:DeleteAccountPool",
     "datazone:DeleteAgentApprovalPolicy",
@@ -43277,6 +43615,7 @@ const IAM_ACTIONS = [
     "datazone:DeleteLineageEvent",
     "datazone:DeleteListing",
     "datazone:DeleteNotebook",
+    "datazone:DeleteNotificationPreference",
     "datazone:DeleteProject",
     "datazone:DeleteProjectMembership",
     "datazone:DeleteProjectProfile",
@@ -43285,6 +43624,7 @@ const IAM_ACTIONS = [
     "datazone:DeleteSubscriptionRequest",
     "datazone:DeleteSubscriptionTarget",
     "datazone:DeleteTimeSeriesDataPoints",
+    "datazone:DeleteUIConfiguration",
     "datazone:DeregisterAgentArtifact",
     "datazone:DisassociateEnvironmentRole",
     "datazone:DisassociateGovernedTerms",
@@ -43311,6 +43651,7 @@ const IAM_ACTIONS = [
     "datazone:GetDomainExecutionRoleCredentials",
     "datazone:GetDomainSharingPolicy",
     "datazone:GetDomainUnit",
+    "datazone:GetEffectiveUICustomization",
     "datazone:GetEnvironment",
     "datazone:GetEnvironmentAction",
     "datazone:GetEnvironmentActionLink",
@@ -43332,6 +43673,7 @@ const IAM_ACTIONS = [
     "datazone:GetNotebookCompute",
     "datazone:GetNotebookExport",
     "datazone:GetNotebookRun",
+    "datazone:GetNotificationPreference",
     "datazone:GetProject",
     "datazone:GetProjectProfile",
     "datazone:GetRule",
@@ -43340,7 +43682,9 @@ const IAM_ACTIONS = [
     "datazone:GetSubscriptionGrant",
     "datazone:GetSubscriptionRequestDetails",
     "datazone:GetSubscriptionTarget",
+    "datazone:GetSystemTableExportConfiguration",
     "datazone:GetTimeSeriesDataPoint",
+    "datazone:GetUIConfiguration",
     "datazone:GetUpdateEligibility",
     "datazone:GetUserProfile",
     "datazone:InvokeAgent",
@@ -43359,6 +43703,7 @@ const IAM_ACTIONS = [
     "datazone:ListDataSourceRunActivities",
     "datazone:ListDataSourceRuns",
     "datazone:ListDataSources",
+    "datazone:ListDeployableEnvironmentBlueprints",
     "datazone:ListDesignations",
     "datazone:ListDomainUnitsForParent",
     "datazone:ListDomains",
@@ -43390,6 +43735,7 @@ const IAM_ACTIONS = [
     "datazone:ListSubscriptions",
     "datazone:ListTagsForResource",
     "datazone:ListTimeSeriesDataPoints",
+    "datazone:ListUIConfigurations",
     "datazone:ListWarehouseMetadata",
     "datazone:PostLineageEvent",
     "datazone:PostTimeSeriesDataPoints",
@@ -43399,6 +43745,7 @@ const IAM_ACTIONS = [
     "datazone:PutDataExportConfiguration",
     "datazone:PutDomainSharingPolicy",
     "datazone:PutEnvironmentBlueprintConfiguration",
+    "datazone:PutSystemTableExportConfiguration",
     "datazone:QueryGraph",
     "datazone:RefreshToken",
     "datazone:RegisterAgentArtifact",
@@ -43435,6 +43782,7 @@ const IAM_ACTIONS = [
     "datazone:UntagResource",
     "datazone:UpdateAccountPool",
     "datazone:UpdateAssetFilter",
+    "datazone:UpdateAssetOwner",
     "datazone:UpdateCell",
     "datazone:UpdateCellRun",
     "datazone:UpdateConnection",
@@ -43455,12 +43803,14 @@ const IAM_ACTIONS = [
     "datazone:UpdateGlossaryTerm",
     "datazone:UpdateGroupProfile",
     "datazone:UpdateNotebook",
+    "datazone:UpdateNotificationPreference",
     "datazone:UpdateProject",
     "datazone:UpdateProjectProfile",
     "datazone:UpdateRule",
     "datazone:UpdateSubscriptionGrantStatus",
     "datazone:UpdateSubscriptionRequest",
     "datazone:UpdateSubscriptionTarget",
+    "datazone:UpdateUIConfiguration",
     "datazone:UpdateUserProfile",
     "datazone:ValidatePassRole",
     "datazone:ValidatePolicy",
@@ -44245,6 +44595,7 @@ const IAM_ACTIONS = [
     "ds:UpdateTrust",
     "ds:VerifyTrust",
     "dsql:AddPeerCluster",
+    "dsql:AllowVendedLogDeliveryForResource",
     "dsql:CreateCluster",
     "dsql:CreateStream",
     "dsql:DbConnect",
@@ -44277,6 +44628,8 @@ const IAM_ACTIONS = [
     "dynamodb:AssociateTableReplica",
     "dynamodb:BatchGetItem",
     "dynamodb:BatchWriteItem",
+    "dynamodb:BulkPutItems",
+    "dynamodb:CancelBulkOperation",
     "dynamodb:ConditionCheckItem",
     "dynamodb:CreateBackup",
     "dynamodb:CreateGlobalTable",
@@ -44290,6 +44643,7 @@ const IAM_ACTIONS = [
     "dynamodb:DeleteTable",
     "dynamodb:DeleteTableReplica",
     "dynamodb:DescribeBackup",
+    "dynamodb:DescribeBulkOperation",
     "dynamodb:DescribeContinuousBackups",
     "dynamodb:DescribeContributorInsights",
     "dynamodb:DescribeEndpoints",
@@ -44317,6 +44671,7 @@ const IAM_ACTIONS = [
     "dynamodb:ImportTable",
     "dynamodb:InjectError",
     "dynamodb:ListBackups",
+    "dynamodb:ListBulkOperations",
     "dynamodb:ListContributorInsights",
     "dynamodb:ListExports",
     "dynamodb:ListGlobalTables",
@@ -44340,6 +44695,7 @@ const IAM_ACTIONS = [
     "dynamodb:Scan",
     "dynamodb:SearchVectors",
     "dynamodb:StartAwsBackupJob",
+    "dynamodb:StartBulkOperation",
     "dynamodb:TagResource",
     "dynamodb:UntagResource",
     "dynamodb:UpdateAbacStatus",
@@ -44436,6 +44792,7 @@ const IAM_ACTIONS = [
     "ec2:CreateCapacityReservation",
     "ec2:CreateCapacityReservationBySplitting",
     "ec2:CreateCapacityReservationCancellationQuote",
+    "ec2:CreateCapacityReservationDateChangeQuote",
     "ec2:CreateCapacityReservationFleet",
     "ec2:CreateCarrierGateway",
     "ec2:CreateClientVpnEndpoint",
@@ -44547,6 +44904,7 @@ const IAM_ACTIONS = [
     "ec2:DeleteCapacityManagerDataExport",
     "ec2:DeleteCarrierGateway",
     "ec2:DeleteClientVpnEndpoint",
+    "ec2:DeleteClientVpnEndpointAuthorizationPolicy",
     "ec2:DeleteClientVpnRoute",
     "ec2:DeleteCoipCidr",
     "ec2:DeleteCoipPool",
@@ -44673,6 +45031,7 @@ const IAM_ACTIONS = [
     "ec2:DescribeCapacityManagerDataExports",
     "ec2:DescribeCapacityReservationBillingRequests",
     "ec2:DescribeCapacityReservationCancellationQuotes",
+    "ec2:DescribeCapacityReservationDateChangeQuotes",
     "ec2:DescribeCapacityReservationFleets",
     "ec2:DescribeCapacityReservationTopology",
     "ec2:DescribeCapacityReservations",
@@ -44937,6 +45296,7 @@ const IAM_ACTIONS = [
     "ec2:GetCapacityManagerMetricDimensions",
     "ec2:GetCapacityManagerMonitoredTagKeys",
     "ec2:GetCapacityReservationUsage",
+    "ec2:GetClientVpnEndpointAuthorizationPolicy",
     "ec2:GetCoipPoolUsage",
     "ec2:GetConsoleOutput",
     "ec2:GetConsoleScreenshot",
@@ -44950,6 +45310,7 @@ const IAM_ACTIONS = [
     "ec2:GetHostReservationPurchasePreview",
     "ec2:GetImageAncestry",
     "ec2:GetImageBlockPublicAccessState",
+    "ec2:GetImageFindings",
     "ec2:GetInstanceMetadataDefaults",
     "ec2:GetInstanceTpmEkPub",
     "ec2:GetInstanceTypesFromInstanceRequirements",
@@ -44990,6 +45351,7 @@ const IAM_ACTIONS = [
     "ec2:GetSnapshotBlockPublicAccessState",
     "ec2:GetSpotPlacementScores",
     "ec2:GetSubnetCidrReservations",
+    "ec2:GetTransitGatewayAttachmentNatConfiguration",
     "ec2:GetTransitGatewayAttachmentPropagations",
     "ec2:GetTransitGatewayMeteringPolicyEntries",
     "ec2:GetTransitGatewayMulticastDomainAssociations",
@@ -45026,6 +45388,7 @@ const IAM_ACTIONS = [
     "ec2:ModifyCapacityReservation",
     "ec2:ModifyCapacityReservationFleet",
     "ec2:ModifyClientVpnEndpoint",
+    "ec2:ModifyClientVpnEndpointAuthorizationPolicy",
     "ec2:ModifyDefaultCreditSpecification",
     "ec2:ModifyEbsDefaultKmsKeyId",
     "ec2:ModifyFleet",
@@ -45075,6 +45438,7 @@ const IAM_ACTIONS = [
     "ec2:ModifyTrafficMirrorFilterRule",
     "ec2:ModifyTrafficMirrorSession",
     "ec2:ModifyTransitGateway",
+    "ec2:ModifyTransitGatewayAttachmentNatConfiguration",
     "ec2:ModifyTransitGatewayMeteringPolicy",
     "ec2:ModifyTransitGatewayPolicyTableEntry",
     "ec2:ModifyTransitGatewayPrefixListReference",
@@ -45625,7 +45989,9 @@ const IAM_ACTIONS = [
     "elasticloadbalancing:AddTrustStoreRevocations",
     "elasticloadbalancing:AllowVendedLogDeliveryForResource",
     "elasticloadbalancing:ApplySecurityGroupsToLoadBalancer",
+    "elasticloadbalancing:AssociateCertificate",
     "elasticloadbalancing:AttachLoadBalancerToSubnets",
+    "elasticloadbalancing:CancelProxyVersionUpdate",
     "elasticloadbalancing:ConfigureHealthCheck",
     "elasticloadbalancing:CreateAppCookieStickinessPolicy",
     "elasticloadbalancing:CreateLBCookieStickinessPolicy",
@@ -45633,6 +45999,8 @@ const IAM_ACTIONS = [
     "elasticloadbalancing:CreateLoadBalancer",
     "elasticloadbalancing:CreateLoadBalancerListeners",
     "elasticloadbalancing:CreateLoadBalancerPolicy",
+    "elasticloadbalancing:CreateProxy",
+    "elasticloadbalancing:CreateProxyWafAssociation",
     "elasticloadbalancing:CreateRule",
     "elasticloadbalancing:CreateTargetGroup",
     "elasticloadbalancing:CreateTrustStore",
@@ -45641,6 +46009,8 @@ const IAM_ACTIONS = [
     "elasticloadbalancing:DeleteLoadBalancer",
     "elasticloadbalancing:DeleteLoadBalancerListeners",
     "elasticloadbalancing:DeleteLoadBalancerPolicy",
+    "elasticloadbalancing:DeleteProxy",
+    "elasticloadbalancing:DeleteProxyWafAssociation",
     "elasticloadbalancing:DeleteRule",
     "elasticloadbalancing:DeleteSharedTrustStoreAssociation",
     "elasticloadbalancing:DeleteTargetGroup",
@@ -45670,11 +46040,23 @@ const IAM_ACTIONS = [
     "elasticloadbalancing:DescribeWebACLAssociation",
     "elasticloadbalancing:DetachLoadBalancerFromSubnets",
     "elasticloadbalancing:DisableAvailabilityZonesForLoadBalancer",
+    "elasticloadbalancing:DisassociateCertificate",
     "elasticloadbalancing:EnableAvailabilityZonesForLoadBalancer",
     "elasticloadbalancing:GetLoadBalancerWebACL",
+    "elasticloadbalancing:GetProxy",
+    "elasticloadbalancing:GetProxyAttributes",
+    "elasticloadbalancing:GetProxyConfigurationContents",
+    "elasticloadbalancing:GetProxyUpdate",
+    "elasticloadbalancing:GetProxyWafAssociation",
     "elasticloadbalancing:GetResourcePolicy",
     "elasticloadbalancing:GetTrustStoreCaCertificatesBundle",
     "elasticloadbalancing:GetTrustStoreRevocationContent",
+    "elasticloadbalancing:ListCertificateAssociations",
+    "elasticloadbalancing:ListProxies",
+    "elasticloadbalancing:ListProxyUpdates",
+    "elasticloadbalancing:ListProxyVersions",
+    "elasticloadbalancing:ListProxyWafAssociations",
+    "elasticloadbalancing:ListTagsForResource",
     "elasticloadbalancing:ModifyCapacityReservation",
     "elasticloadbalancing:ModifyIpPools",
     "elasticloadbalancing:ModifyListener",
@@ -45697,6 +46079,12 @@ const IAM_ACTIONS = [
     "elasticloadbalancing:SetSecurityGroups",
     "elasticloadbalancing:SetSubnets",
     "elasticloadbalancing:SetWebAcl",
+    "elasticloadbalancing:TagResource",
+    "elasticloadbalancing:UntagResource",
+    "elasticloadbalancing:UpdateProxyAttributes",
+    "elasticloadbalancing:UpdateProxyConfiguration",
+    "elasticloadbalancing:UpdateProxyNetworkConfiguration",
+    "elasticloadbalancing:UpdateProxyVersion",
     "elasticmapreduce:AccessAllEventLogs",
     "elasticmapreduce:AddInstanceFleet",
     "elasticmapreduce:AddInstanceGroups",
@@ -46114,6 +46502,7 @@ const IAM_ACTIONS = [
     "es:StartServiceSoftwareUpdate",
     "es:SwitchoverReplication",
     "es:UpdateApplication",
+    "es:UpdateClone",
     "es:UpdateDataSource",
     "es:UpdateDirectQueryDataSource",
     "es:UpdateDomainConfig",
@@ -46184,10 +46573,12 @@ const IAM_ACTIONS = [
     "events:PutResourcePolicy",
     "events:PutRule",
     "events:PutTargets",
+    "events:PutWebhookEvents",
     "events:RemovePermission",
     "events:RemoveTargets",
     "events:RetrieveConnectionCredentials",
     "events:RevokeResource",
+    "events:RotateWebhookCredentials",
     "events:StartReplay",
     "events:TagResource",
     "events:TestEventPattern",
@@ -46255,6 +46646,7 @@ const IAM_ACTIONS = [
     "finops-agent:GetDocumentContent",
     "finops-agent:GetDocumentMetadata",
     "finops-agent:GetIntegration",
+    "finops-agent:GetOrganizationAccess",
     "finops-agent:GetTask",
     "finops-agent:GetTurn",
     "finops-agent:ListAgentSpaces",
@@ -46274,6 +46666,7 @@ const IAM_ACTIONS = [
     "finops-agent:UpdateAutomation",
     "finops-agent:UpdateConnection",
     "finops-agent:UpdateDocument",
+    "finops-agent:UpdateOrganizationAccess",
     "finspace-api:GetProgrammaticAccessCredentials",
     "finspace:ConnectKxCluster",
     "finspace:CreateEnvironment",
@@ -46596,25 +46989,36 @@ const IAM_ACTIONS = [
     "fsx:CopySnapshotAndUpdateVolume",
     "fsx:CreateAndAttachS3AccessPoint",
     "fsx:CreateBackup",
+    "fsx:CreateClusterPeer",
     "fsx:CreateDataRepositoryAssociation",
     "fsx:CreateDataRepositoryTask",
     "fsx:CreateFileCache",
     "fsx:CreateFileSystem",
     "fsx:CreateFileSystemFromBackup",
+    "fsx:CreateSnapmirrorPolicy",
+    "fsx:CreateSnapmirrorRelationship",
     "fsx:CreateSnapshot",
+    "fsx:CreateSnapshotPolicy",
     "fsx:CreateStorageVirtualMachine",
+    "fsx:CreateStorageVirtualMachinePeer",
     "fsx:CreateVolume",
     "fsx:CreateVolumeFromBackup",
     "fsx:DeleteBackup",
+    "fsx:DeleteClusterPeer",
     "fsx:DeleteDataRepositoryAssociation",
     "fsx:DeleteFileCache",
     "fsx:DeleteFileSystem",
     "fsx:DeleteResourcePolicy",
+    "fsx:DeleteSnapmirrorPolicy",
+    "fsx:DeleteSnapmirrorRelationship",
     "fsx:DeleteSnapshot",
+    "fsx:DeleteSnapshotPolicy",
     "fsx:DeleteStorageVirtualMachine",
+    "fsx:DeleteStorageVirtualMachinePeer",
     "fsx:DeleteVolume",
     "fsx:DescribeAssociatedFileGateways",
     "fsx:DescribeBackups",
+    "fsx:DescribeClusterPeers",
     "fsx:DescribeDataRepositoryAssociations",
     "fsx:DescribeDataRepositoryTasks",
     "fsx:DescribeFileCaches",
@@ -46622,7 +47026,11 @@ const IAM_ACTIONS = [
     "fsx:DescribeFileSystems",
     "fsx:DescribeS3AccessPointAttachments",
     "fsx:DescribeSharedVpcConfiguration",
+    "fsx:DescribeSnapmirrorPolicies",
+    "fsx:DescribeSnapmirrorRelationships",
+    "fsx:DescribeSnapshotPolicies",
     "fsx:DescribeSnapshots",
+    "fsx:DescribeStorageVirtualMachinePeers",
     "fsx:DescribeStorageVirtualMachines",
     "fsx:DescribeVolumes",
     "fsx:DetachAndDeleteS3AccessPoint",
@@ -46637,14 +47045,20 @@ const IAM_ACTIONS = [
     "fsx:StartMisconfiguredStateRecovery",
     "fsx:TagResource",
     "fsx:UntagResource",
+    "fsx:UpdateClusterPeer",
     "fsx:UpdateDataRepositoryAssociation",
     "fsx:UpdateFileCache",
     "fsx:UpdateFileSystem",
     "fsx:UpdateSharedVpcConfiguration",
+    "fsx:UpdateSnapmirrorPolicy",
+    "fsx:UpdateSnapmirrorRelationship",
     "fsx:UpdateSnapshot",
+    "fsx:UpdateSnapshotPolicy",
     "fsx:UpdateStorageVirtualMachine",
+    "fsx:UpdateStorageVirtualMachinePeer",
     "fsx:UpdateVolume",
     "gamelift:AcceptMatch",
+    "gamelift:AllowVendedLogDeliveryForResource",
     "gamelift:ClaimGameServer",
     "gamelift:CreateAlias",
     "gamelift:CreateBuild",
@@ -46992,6 +47406,7 @@ const IAM_ACTIONS = [
     "glue:CreateConnection",
     "glue:CreateCrawler",
     "glue:CreateCustomEntityType",
+    "glue:CreateDataQualityEvaluationConfig",
     "glue:CreateDataQualityRuleset",
     "glue:CreateDatabase",
     "glue:CreateDevEndpoint",
@@ -47025,6 +47440,7 @@ const IAM_ACTIONS = [
     "glue:DeleteConnectionType",
     "glue:DeleteCrawler",
     "glue:DeleteCustomEntityType",
+    "glue:DeleteDataQualityEvaluationConfig",
     "glue:DeleteDataQualityRuleset",
     "glue:DeleteDatabase",
     "glue:DeleteDevEndpoint",
@@ -47078,6 +47494,7 @@ const IAM_ACTIONS = [
     "glue:GetDashboardUrl",
     "glue:GetDataCatalogEncryptionSettings",
     "glue:GetDataPreviewStatement",
+    "glue:GetDataQualityEvaluationConfig",
     "glue:GetDataQualityModel",
     "glue:GetDataQualityModelResult",
     "glue:GetDataQualityResult",
@@ -47163,6 +47580,7 @@ const IAM_ACTIONS = [
     "glue:ListCrawlers",
     "glue:ListCrawls",
     "glue:ListCustomEntityTypes",
+    "glue:ListDataQualityEvaluationConfigs",
     "glue:ListDataQualityResults",
     "glue:ListDataQualityRuleRecommendationRuns",
     "glue:ListDataQualityRulesetEvaluationRuns",
@@ -47170,6 +47588,7 @@ const IAM_ACTIONS = [
     "glue:ListDevEndpoints",
     "glue:ListEntities",
     "glue:ListIntegrationResourceProperties",
+    "glue:ListIntegrationTableProperties",
     "glue:ListJobUpgradeAnalyses",
     "glue:ListJobs",
     "glue:ListMLTransforms",
@@ -47245,6 +47664,7 @@ const IAM_ACTIONS = [
     "glue:UpdateConnection",
     "glue:UpdateCrawler",
     "glue:UpdateCrawlerSchedule",
+    "glue:UpdateDataQualityEvaluationConfig",
     "glue:UpdateDataQualityRuleset",
     "glue:UpdateDatabase",
     "glue:UpdateDevEndpoint",
@@ -47530,6 +47950,7 @@ const IAM_ACTIONS = [
     "guardduty:ListFilters",
     "guardduty:ListFindings",
     "guardduty:ListIPSets",
+    "guardduty:ListInvestigationRecords",
     "guardduty:ListInvestigations",
     "guardduty:ListInvitations",
     "guardduty:ListMalwareProtectionPlans",
@@ -47564,21 +47985,26 @@ const IAM_ACTIONS = [
     "guardduty:UpdateThreatIntelSet",
     "guardduty:UpdateTrustedEntitySet",
     "health-agent:ActivateSubscription",
+    "health-agent:BatchRefillPatientPharmacyPrescriptions",
     "health-agent:CancelAppointment",
     "health-agent:CreateAgent",
+    "health-agent:CreateDataset",
     "health-agent:CreateDomain",
     "health-agent:CreateIntegration",
     "health-agent:CreateSession",
     "health-agent:CreateSubscription",
     "health-agent:DeactivateSubscription",
     "health-agent:DeleteAgent",
+    "health-agent:DeleteDataset",
     "health-agent:DeleteDomain",
     "health-agent:DeleteIntegration",
     "health-agent:GetAgent",
     "health-agent:GetCareTeamProvider",
+    "health-agent:GetDataset",
     "health-agent:GetDomain",
     "health-agent:GetDomainAnalytics",
     "health-agent:GetIntegration",
+    "health-agent:GetMedicalCodingJob",
     "health-agent:GetMedicalScribeListeningSession",
     "health-agent:GetPatient",
     "health-agent:GetPatientInsightsJob",
@@ -47588,11 +48014,13 @@ const IAM_ACTIONS = [
     "health-agent:InvokeAgent",
     "health-agent:ListAgents",
     "health-agent:ListAppointmentSlots",
+    "health-agent:ListDatasets",
     "health-agent:ListDomains",
     "health-agent:ListIntegrations",
     "health-agent:ListPatientAppointments",
     "health-agent:ListPatientInsuranceCoverages",
     "health-agent:ListPatientMedications",
+    "health-agent:ListPatientPharmacyPrescriptions",
     "health-agent:ListProviders",
     "health-agent:ListSessionRecords",
     "health-agent:ListSubscriptions",
@@ -47602,14 +48030,18 @@ const IAM_ACTIONS = [
     "health-agent:RescheduleAppointment",
     "health-agent:ResetPassword",
     "health-agent:ScheduleAppointment",
+    "health-agent:StartMedicalCodingJob",
     "health-agent:StartMedicalScribeListeningSession",
     "health-agent:StartPatientInsightsJob",
+    "health-agent:SubmitFeedback",
     "health-agent:SubmitMedicationRenewal",
     "health-agent:TagResource",
     "health-agent:UntagResource",
     "health-agent:UpdateAgent",
     "health-agent:UpdateIntegration",
     "health-agent:UpdateSession",
+    "health:ConfigureTags",
+    "health:ConfigureTagsForOrganization",
     "health:DescribeAffectedAccountsForOrganization",
     "health:DescribeAffectedEntities",
     "health:DescribeAffectedEntitiesForOrganization",
@@ -47622,8 +48054,18 @@ const IAM_ACTIONS = [
     "health:DescribeEvents",
     "health:DescribeEventsForOrganization",
     "health:DescribeHealthServiceStatusForOrganization",
+    "health:DescribeTagKeys",
+    "health:DescribeTagKeysForOrganization",
+    "health:DescribeTags",
+    "health:DescribeTagsForOrganization",
+    "health:DescribeTagsOnboardingStatus",
+    "health:DescribeTagsOnboardingStatusForOrganization",
     "health:DisableHealthServiceAccessForOrganization",
+    "health:DisableTags",
+    "health:DisableTagsForOrganization",
     "health:EnableHealthServiceAccessForOrganization",
+    "health:EnableTags",
+    "health:EnableTagsForOrganization",
     "healthlake:CancelFHIRExportJobWithDelete",
     "healthlake:ConfirmAttributionList",
     "healthlake:CreateDataTransformationProfile",
@@ -47807,6 +48249,8 @@ const IAM_ACTIONS = [
     "iam:GetOutboundWebIdentityFederationInfo",
     "iam:GetPolicy",
     "iam:GetPolicyVersion",
+    "iam:GetRequestAuthorizationDetails",
+    "iam:GetRequestAuthorizationPolicy",
     "iam:GetRole",
     "iam:GetRolePolicy",
     "iam:GetRoleTemplateVersion",
@@ -47899,6 +48343,7 @@ const IAM_ACTIONS = [
     "iam:UpdateCloudFrontPublicKey",
     "iam:UpdateGroup",
     "iam:UpdateLoginProfile",
+    "iam:UpdateOpenIDConnectProvider",
     "iam:UpdateOpenIDConnectProviderThumbprint",
     "iam:UpdateRole",
     "iam:UpdateRoleDescription",
@@ -49217,6 +49662,7 @@ const IAM_ACTIONS = [
     "kafka-cluster:WriteDataIdempotently",
     "kafka:BatchAssociateScramSecret",
     "kafka:BatchDisassociateScramSecret",
+    "kafka:CreateAssessment",
     "kafka:CreateChannel",
     "kafka:CreateCluster",
     "kafka:CreateClusterV2",
@@ -49224,6 +49670,7 @@ const IAM_ACTIONS = [
     "kafka:CreateReplicator",
     "kafka:CreateTopic",
     "kafka:CreateVpcConnection",
+    "kafka:DeleteAssessment",
     "kafka:DeleteChannel",
     "kafka:DeleteCluster",
     "kafka:DeleteClusterPolicy",
@@ -49231,6 +49678,7 @@ const IAM_ACTIONS = [
     "kafka:DeleteReplicator",
     "kafka:DeleteTopic",
     "kafka:DeleteVpcConnection",
+    "kafka:DescribeAssessment",
     "kafka:DescribeChannel",
     "kafka:DescribeCluster",
     "kafka:DescribeClusterOperation",
@@ -49241,10 +49689,13 @@ const IAM_ACTIONS = [
     "kafka:DescribeReplicator",
     "kafka:DescribeTopic",
     "kafka:DescribeTopicPartitions",
+    "kafka:DescribeTopicReassignment",
     "kafka:DescribeVpcConnection",
     "kafka:GetBootstrapBrokers",
     "kafka:GetClusterPolicy",
     "kafka:GetCompatibleKafkaVersions",
+    "kafka:ListAssessmentFindings",
+    "kafka:ListAssessments",
     "kafka:ListChannels",
     "kafka:ListClientVpcConnections",
     "kafka:ListClusterOperations",
@@ -49258,11 +49709,14 @@ const IAM_ACTIONS = [
     "kafka:ListReplicators",
     "kafka:ListScramSecrets",
     "kafka:ListTagsForResource",
+    "kafka:ListTopicReassignments",
     "kafka:ListTopics",
     "kafka:ListVpcConnections",
     "kafka:PutClusterPolicy",
     "kafka:RebootBroker",
     "kafka:RejectClientVpcConnection",
+    "kafka:StartTopicReassignment",
+    "kafka:StopTopicReassignment",
     "kafka:TagResource",
     "kafka:UntagResource",
     "kafka:UpdateBrokerCount",
@@ -49375,18 +49829,24 @@ const IAM_ACTIONS = [
     "kendra:UpdateQuerySuggestionsBlockList",
     "kendra:UpdateQuerySuggestionsConfig",
     "kendra:UpdateThesaurus",
+    "kinesis:AcknowledgeDeadLetterQueueRecords",
+    "kinesis:AcknowledgeQueueRecords",
     "kinesis:AddTagsToStream",
     "kinesis:AssociateStreamsWithChannel",
+    "kinesis:AssociateStreamsWithQueue",
     "kinesis:CreateChannel",
+    "kinesis:CreateQueue",
     "kinesis:CreateStream",
     "kinesis:DecreaseStreamRetentionPeriod",
     "kinesis:DeleteChannel",
+    "kinesis:DeleteQueue",
     "kinesis:DeleteResourcePolicy",
     "kinesis:DeleteStream",
     "kinesis:DeregisterStreamConsumer",
     "kinesis:DescribeAccountSettings",
     "kinesis:DescribeChannel",
     "kinesis:DescribeLimits",
+    "kinesis:DescribeQueue",
     "kinesis:DescribeStream",
     "kinesis:DescribeStreamConsumer",
     "kinesis:DescribeStreamSummary",
@@ -49398,6 +49858,7 @@ const IAM_ACTIONS = [
     "kinesis:IncreaseStreamRetentionPeriod",
     "kinesis:InjectApiError",
     "kinesis:ListChannels",
+    "kinesis:ListQueues",
     "kinesis:ListShards",
     "kinesis:ListStreamConsumers",
     "kinesis:ListStreams",
@@ -49407,8 +49868,11 @@ const IAM_ACTIONS = [
     "kinesis:PutRecord",
     "kinesis:PutRecords",
     "kinesis:PutResourcePolicy",
+    "kinesis:ReceiveDeadLetterQueueRecords",
+    "kinesis:ReceiveQueueRecords",
     "kinesis:RegisterStreamConsumer",
     "kinesis:RemoveTagsFromStream",
+    "kinesis:RestoreDeadLetterQueueRecords",
     "kinesis:SplitShard",
     "kinesis:StartStreamEncryption",
     "kinesis:StopStreamEncryption",
@@ -49417,7 +49881,10 @@ const IAM_ACTIONS = [
     "kinesis:UntagResource",
     "kinesis:UpdateAccountSettings",
     "kinesis:UpdateChannel",
+    "kinesis:UpdateDeadLetterQueueRecordsVisibility",
     "kinesis:UpdateMaxRecordSize",
+    "kinesis:UpdateQueue",
+    "kinesis:UpdateQueueRecordsVisibility",
     "kinesis:UpdateShardCount",
     "kinesis:UpdateStreamMode",
     "kinesis:UpdateStreamRecordDistributionStrategy",
@@ -49431,6 +49898,8 @@ const IAM_ACTIONS = [
     "kinesisanalytics:CreateApplication",
     "kinesisanalytics:CreateApplicationPresignedUrl",
     "kinesisanalytics:CreateApplicationSnapshot",
+    "kinesisanalytics:CreateSnapshot",
+    "kinesisanalytics:CreateSystemSnapshot",
     "kinesisanalytics:DeleteApplication",
     "kinesisanalytics:DeleteApplicationCloudWatchLoggingOption",
     "kinesisanalytics:DeleteApplicationInputProcessingConfiguration",
@@ -49438,17 +49907,25 @@ const IAM_ACTIONS = [
     "kinesisanalytics:DeleteApplicationReferenceDataSource",
     "kinesisanalytics:DeleteApplicationSnapshot",
     "kinesisanalytics:DeleteApplicationVpcConfiguration",
+    "kinesisanalytics:DeleteSnapshot",
     "kinesisanalytics:DescribeApplication",
     "kinesisanalytics:DescribeApplicationOperation",
     "kinesisanalytics:DescribeApplicationSnapshot",
     "kinesisanalytics:DescribeApplicationVersion",
+    "kinesisanalytics:DescribeSnapshot",
+    "kinesisanalytics:DescribeSnapshotOperation",
     "kinesisanalytics:DiscoverInputSchema",
+    "kinesisanalytics:ExportSnapshot",
     "kinesisanalytics:GetApplicationState",
+    "kinesisanalytics:ImportSnapshot",
     "kinesisanalytics:ListApplicationOperations",
     "kinesisanalytics:ListApplicationSnapshots",
     "kinesisanalytics:ListApplicationVersions",
     "kinesisanalytics:ListApplications",
+    "kinesisanalytics:ListSnapshotOperations",
+    "kinesisanalytics:ListSnapshots",
     "kinesisanalytics:ListTagsForResource",
+    "kinesisanalytics:RestoreFromSnapshot",
     "kinesisanalytics:RollbackApplication",
     "kinesisanalytics:StartApplication",
     "kinesisanalytics:StopApplication",
@@ -49631,6 +50108,8 @@ const IAM_ACTIONS = [
     "lakeformation:UpdateTableStorageOptimizer",
     "lambda:AddLayerVersionPermission",
     "lambda:AddPermission",
+    "lambda:AssociateRuntimeAlias",
+    "lambda:AssociateRuntimeVersion",
     "lambda:CheckpointDurableExecution",
     "lambda:ConnectMicrovm",
     "lambda:CreateAlias",
@@ -49643,12 +50122,16 @@ const IAM_ACTIONS = [
     "lambda:CreateMicrovmImage",
     "lambda:CreateMicrovmShellAuthToken",
     "lambda:CreateNetworkConnector",
+    "lambda:CreateRuntime",
+    "lambda:CreateRuntimeAlias",
+    "lambda:CreateRuntimeVersion",
     "lambda:CreateWebFunction",
     "lambda:CreateWebFunctionEndpoint",
     "lambda:CreateWebFunctionRevision",
     "lambda:DeleteAlias",
     "lambda:DeleteCapacityProvider",
     "lambda:DeleteCodeSigningConfig",
+    "lambda:DeleteDurableExecution",
     "lambda:DeleteEventSourceMapping",
     "lambda:DeleteFunction",
     "lambda:DeleteFunctionCodeSigningConfig",
@@ -49661,6 +50144,9 @@ const IAM_ACTIONS = [
     "lambda:DeleteNetworkConnector",
     "lambda:DeleteProvisionedConcurrencyConfig",
     "lambda:DeleteResourcePolicy",
+    "lambda:DeleteRuntime",
+    "lambda:DeleteRuntimeAlias",
+    "lambda:DeleteRuntimeVersion",
     "lambda:DeleteWebFunction",
     "lambda:DeleteWebFunctionEndpoint",
     "lambda:DeleteWebFunctionRevision",
@@ -49692,7 +50178,10 @@ const IAM_ACTIONS = [
     "lambda:GetPolicy",
     "lambda:GetProvisionedConcurrencyConfig",
     "lambda:GetResourcePolicy",
+    "lambda:GetRuntime",
+    "lambda:GetRuntimeAlias",
     "lambda:GetRuntimeManagementConfig",
+    "lambda:GetRuntimeVersion",
     "lambda:GetWebAccountSettings",
     "lambda:GetWebFunction",
     "lambda:GetWebFunctionEndpoint",
@@ -49722,6 +50211,9 @@ const IAM_ACTIONS = [
     "lambda:ListNetworkConnectorVersions",
     "lambda:ListNetworkConnectors",
     "lambda:ListProvisionedConcurrencyConfigs",
+    "lambda:ListRuntimeAliases",
+    "lambda:ListRuntimeVersions",
+    "lambda:ListRuntimes",
     "lambda:ListTags",
     "lambda:ListVersionsByFunction",
     "lambda:ListWebFunctionEndpoints",
@@ -49729,6 +50221,7 @@ const IAM_ACTIONS = [
     "lambda:ListWebFunctions",
     "lambda:PassCapacityProvider",
     "lambda:PassNetworkConnector",
+    "lambda:PauseDurableExecution",
     "lambda:PublishLayerVersion",
     "lambda:PublishVersion",
     "lambda:PutFunctionCodeSigningConfig",
@@ -49741,6 +50234,8 @@ const IAM_ACTIONS = [
     "lambda:PutRuntimeManagementConfig",
     "lambda:RemoveLayerVersionPermission",
     "lambda:RemovePermission",
+    "lambda:RestoreRuntime",
+    "lambda:ResumeDurableExecution",
     "lambda:ResumeMicrovm",
     "lambda:RunMicrovm",
     "lambda:SendDurableExecutionCallbackFailure",
@@ -49763,6 +50258,9 @@ const IAM_ACTIONS = [
     "lambda:UpdateMicrovmImage",
     "lambda:UpdateMicrovmImageVersion",
     "lambda:UpdateNetworkConnector",
+    "lambda:UpdateRuntime",
+    "lambda:UpdateRuntimeAlias",
+    "lambda:UpdateRuntimeVersion",
     "lambda:UpdateWebFunctionEndpoint",
     "launchwizard:CreateAdditionalNode",
     "launchwizard:CreateDeployment",
@@ -51202,6 +51700,7 @@ const IAM_ACTIONS = [
     "mgn:CreateConnector",
     "mgn:CreateLaunchConfigurationTemplate",
     "mgn:CreateNetworkMigrationDefinition",
+    "mgn:CreateRemoteSourceAction",
     "mgn:CreateReplicationConfigurationTemplate",
     "mgn:CreateVcenterClientForMgn",
     "mgn:CreateWave",
@@ -51210,6 +51709,7 @@ const IAM_ACTIONS = [
     "mgn:DeleteJob",
     "mgn:DeleteLaunchConfigurationTemplate",
     "mgn:DeleteNetworkMigrationDefinition",
+    "mgn:DeleteRemoteSourceAction",
     "mgn:DeleteReplicationConfigurationTemplate",
     "mgn:DeleteSourceServer",
     "mgn:DeleteVcenterClient",
@@ -51235,6 +51735,7 @@ const IAM_ACTIONS = [
     "mgn:GetAgentSnapshotCreditsForMgn",
     "mgn:GetChannelCommandsForMgn",
     "mgn:GetLaunchConfiguration",
+    "mgn:GetLaunchConfigurationDefaults",
     "mgn:GetNetworkMigrationDefinition",
     "mgn:GetNetworkMigrationMapperSegmentConstruct",
     "mgn:GetReplicationConfiguration",
@@ -51259,10 +51760,15 @@ const IAM_ACTIONS = [
     "mgn:ListNetworkMigrationDeployments",
     "mgn:ListNetworkMigrationExecutionArtifacts",
     "mgn:ListNetworkMigrationExecutions",
+    "mgn:ListNetworkMigrationInsights",
     "mgn:ListNetworkMigrationMapperSegmentConstructs",
     "mgn:ListNetworkMigrationMapperSegments",
     "mgn:ListNetworkMigrationMappingUpdates",
     "mgn:ListNetworkMigrationMappings",
+    "mgn:ListRemoteSourceActionInvocationResults",
+    "mgn:ListRemoteSourceActionInvocations",
+    "mgn:ListRemoteSourceActionJobs",
+    "mgn:ListRemoteSourceActions",
     "mgn:ListSourceServerActions",
     "mgn:ListTagsForResource",
     "mgn:ListTemplateActions",
@@ -51299,6 +51805,7 @@ const IAM_ACTIONS = [
     "mgn:StartNetworkMigrationDeployment",
     "mgn:StartNetworkMigrationMapping",
     "mgn:StartNetworkMigrationMappingUpdate",
+    "mgn:StartRemoteSourceActionJob",
     "mgn:StartReplication",
     "mgn:StartSnapshotGroupForMgn",
     "mgn:StartTest",
@@ -51317,10 +51824,12 @@ const IAM_ACTIONS = [
     "mgn:UpdateApplication",
     "mgn:UpdateConnector",
     "mgn:UpdateLaunchConfiguration",
+    "mgn:UpdateLaunchConfigurationDefaults",
     "mgn:UpdateLaunchConfigurationTemplate",
     "mgn:UpdateNetworkMigrationDefinition",
     "mgn:UpdateNetworkMigrationMapperSegment",
     "mgn:UpdateNetworkMigrationMapperSegmentConstruct",
+    "mgn:UpdateRemoteSourceAction",
     "mgn:UpdateReplicationConfiguration",
     "mgn:UpdateReplicationConfigurationTemplate",
     "mgn:UpdateSourceServer",
@@ -51711,6 +52220,7 @@ const IAM_ACTIONS = [
     "network-firewall:GetAnalysisReportResults",
     "network-firewall:ListAnalysisReports",
     "network-firewall:ListContainerAssociations",
+    "network-firewall:ListContextStores",
     "network-firewall:ListFirewallPolicies",
     "network-firewall:ListFirewallPoliciesV2",
     "network-firewall:ListFirewalls",
@@ -51719,6 +52229,7 @@ const IAM_ACTIONS = [
     "network-firewall:ListProxies",
     "network-firewall:ListProxyConfigurations",
     "network-firewall:ListProxyRuleGroups",
+    "network-firewall:ListResourcesInContextStore",
     "network-firewall:ListRuleGroups",
     "network-firewall:ListTLSInspectionConfigurations",
     "network-firewall:ListTagsForResource",
@@ -51783,8 +52294,10 @@ const IAM_ACTIONS = [
     "network-security-manager:ListAggregateResourceSynchronizationStatuses",
     "network-security-manager:ListDeploymentSnapshots",
     "network-security-manager:ListDeployments",
+    "network-security-manager:ListEntityCoverages",
     "network-security-manager:ListPolicies",
     "network-security-manager:ListPolicySnapshots",
+    "network-security-manager:ListProtectedResourceCoverages",
     "network-security-manager:ListResourceAssociations",
     "network-security-manager:ListResourceSynchronizationStatuses",
     "network-security-manager:ListRuleSnapshots",
@@ -51803,30 +52316,40 @@ const IAM_ACTIONS = [
     "network-security-manager:UpdateScope",
     "network-security-manager:UpdateTemplate",
     "networkflowmonitor:CreateMonitor",
+    "networkflowmonitor:CreatePerformanceMonitor",
     "networkflowmonitor:CreateScope",
     "networkflowmonitor:DeleteMonitor",
+    "networkflowmonitor:DeletePerformanceMonitor",
     "networkflowmonitor:DeleteScope",
     "networkflowmonitor:GetMonitor",
+    "networkflowmonitor:GetMonitorScopeSuggestions",
+    "networkflowmonitor:GetPerformanceMonitor",
     "networkflowmonitor:GetQueryResultsMonitorTopContributors",
+    "networkflowmonitor:GetQueryResultsPerformanceMonitor",
     "networkflowmonitor:GetQueryResultsWorkloadInsightsTopContributors",
     "networkflowmonitor:GetQueryResultsWorkloadInsightsTopContributorsData",
     "networkflowmonitor:GetQueryStatusMonitorTopContributors",
+    "networkflowmonitor:GetQueryStatusPerformanceMonitor",
     "networkflowmonitor:GetQueryStatusWorkloadInsightsTopContributors",
     "networkflowmonitor:GetQueryStatusWorkloadInsightsTopContributorsData",
     "networkflowmonitor:GetScope",
     "networkflowmonitor:ListMonitors",
+    "networkflowmonitor:ListPerformanceMonitors",
     "networkflowmonitor:ListScopes",
     "networkflowmonitor:ListTagsForResource",
     "networkflowmonitor:Publish",
     "networkflowmonitor:StartQueryMonitorTopContributors",
+    "networkflowmonitor:StartQueryPerformanceMonitor",
     "networkflowmonitor:StartQueryWorkloadInsightsTopContributors",
     "networkflowmonitor:StartQueryWorkloadInsightsTopContributorsData",
     "networkflowmonitor:StopQueryMonitorTopContributors",
+    "networkflowmonitor:StopQueryPerformanceMonitor",
     "networkflowmonitor:StopQueryWorkloadInsightsTopContributors",
     "networkflowmonitor:StopQueryWorkloadInsightsTopContributorsData",
     "networkflowmonitor:TagResource",
     "networkflowmonitor:UntagResource",
     "networkflowmonitor:UpdateMonitor",
+    "networkflowmonitor:UpdatePerformanceMonitor",
     "networkflowmonitor:UpdateScope",
     "networkmanager-chat:CancelMessageResponse",
     "networkmanager-chat:CreateConversation",
@@ -51837,12 +52360,14 @@ const IAM_ACTIONS = [
     "networkmanager-chat:SendConversationMessage",
     "networkmanager:AcceptAttachment",
     "networkmanager:AssociateConnectPeer",
+    "networkmanager:AssociateContextStore",
     "networkmanager:AssociateCustomerGateway",
     "networkmanager:AssociateLink",
     "networkmanager:AssociateTransitGatewayConnectPeer",
     "networkmanager:CreateConnectAttachment",
     "networkmanager:CreateConnectPeer",
     "networkmanager:CreateConnection",
+    "networkmanager:CreateContextStore",
     "networkmanager:CreateCoreNetwork",
     "networkmanager:CreateCoreNetworkPrefixListAssociation",
     "networkmanager:CreateDevice",
@@ -51857,6 +52382,7 @@ const IAM_ACTIONS = [
     "networkmanager:DeleteAttachment",
     "networkmanager:DeleteConnectPeer",
     "networkmanager:DeleteConnection",
+    "networkmanager:DeleteContextStore",
     "networkmanager:DeleteCoreNetwork",
     "networkmanager:DeleteCoreNetworkPolicyVersion",
     "networkmanager:DeleteCoreNetworkPrefixListAssociation",
@@ -51869,6 +52395,7 @@ const IAM_ACTIONS = [
     "networkmanager:DeregisterTransitGateway",
     "networkmanager:DescribeGlobalNetworks",
     "networkmanager:DisassociateConnectPeer",
+    "networkmanager:DisassociateContextStore",
     "networkmanager:DisassociateCustomerGateway",
     "networkmanager:DisassociateLink",
     "networkmanager:DisassociateTransitGatewayConnectPeer",
@@ -51877,6 +52404,9 @@ const IAM_ACTIONS = [
     "networkmanager:GetConnectPeer",
     "networkmanager:GetConnectPeerAssociations",
     "networkmanager:GetConnections",
+    "networkmanager:GetContextStore",
+    "networkmanager:GetContextStoreAssociation",
+    "networkmanager:GetContextVersion",
     "networkmanager:GetCoreNetwork",
     "networkmanager:GetCoreNetworkChangeEvents",
     "networkmanager:GetCoreNetworkChangeSet",
@@ -51904,6 +52434,10 @@ const IAM_ACTIONS = [
     "networkmanager:ListAttachmentRoutingPolicyAssociations",
     "networkmanager:ListAttachments",
     "networkmanager:ListConnectPeers",
+    "networkmanager:ListContextChanges",
+    "networkmanager:ListContextStoreAssociations",
+    "networkmanager:ListContextStores",
+    "networkmanager:ListContexts",
     "networkmanager:ListCoreNetworkPolicyVersions",
     "networkmanager:ListCoreNetworkPrefixListAssociations",
     "networkmanager:ListCoreNetworkRoutingInformation",
@@ -51924,6 +52458,7 @@ const IAM_ACTIONS = [
     "networkmanager:UntagResource",
     "networkmanager:UpdateAttachmentNatConfiguration",
     "networkmanager:UpdateConnection",
+    "networkmanager:UpdateContextStore",
     "networkmanager:UpdateCoreNetwork",
     "networkmanager:UpdateDevice",
     "networkmanager:UpdateDirectConnectGatewayAttachment",
@@ -52080,18 +52615,23 @@ const IAM_ACTIONS = [
     "oam:UntagResource",
     "oam:UpdateLink",
     "observabilityadmin:CreateCentralizationRuleForOrganization",
+    "observabilityadmin:CreateConnector",
     "observabilityadmin:CreateDatasetIntegration",
     "observabilityadmin:CreateS3TableIntegration",
     "observabilityadmin:CreateTelemetryPipeline",
     "observabilityadmin:CreateTelemetryRule",
     "observabilityadmin:CreateTelemetryRuleForOrganization",
     "observabilityadmin:DeleteCentralizationRuleForOrganization",
+    "observabilityadmin:DeleteConnector",
     "observabilityadmin:DeleteDatasetIntegration",
     "observabilityadmin:DeleteS3TableIntegration",
     "observabilityadmin:DeleteTelemetryPipeline",
     "observabilityadmin:DeleteTelemetryRule",
     "observabilityadmin:DeleteTelemetryRuleForOrganization",
     "observabilityadmin:GetCentralizationRuleForOrganization",
+    "observabilityadmin:GetConnector",
+    "observabilityadmin:GetConnectorTelemetryManifest",
+    "observabilityadmin:GetConnectorTelemetrySetup",
     "observabilityadmin:GetDatasetIntegration",
     "observabilityadmin:GetS3TableIntegration",
     "observabilityadmin:GetTelemetryEnrichmentStatus",
@@ -52100,21 +52640,29 @@ const IAM_ACTIONS = [
     "observabilityadmin:GetTelemetryPipeline",
     "observabilityadmin:GetTelemetryRule",
     "observabilityadmin:GetTelemetryRuleForOrganization",
+    "observabilityadmin:GetThirdPartyTelemetryEnrichment",
     "observabilityadmin:ListCentralizationRulesForOrganization",
+    "observabilityadmin:ListConnectors",
     "observabilityadmin:ListDatasetIntegrations",
     "observabilityadmin:ListResourceTelemetry",
     "observabilityadmin:ListResourceTelemetryForOrganization",
+    "observabilityadmin:ListResourcesByConnector",
     "observabilityadmin:ListS3TableIntegrations",
     "observabilityadmin:ListTagsForResource",
     "observabilityadmin:ListTelemetryPipelines",
     "observabilityadmin:ListTelemetryRules",
     "observabilityadmin:ListTelemetryRulesForOrganization",
+    "observabilityadmin:ListThirdPartyTelemetryEnrichments",
+    "observabilityadmin:PutConnectorTelemetryManifest",
     "observabilityadmin:StartTelemetryEnrichment",
     "observabilityadmin:StartTelemetryEvaluation",
     "observabilityadmin:StartTelemetryEvaluationForOrganization",
+    "observabilityadmin:StartTelemetryPipelineRefresh",
+    "observabilityadmin:StartThirdPartyTelemetryEnrichment",
     "observabilityadmin:StopTelemetryEnrichment",
     "observabilityadmin:StopTelemetryEvaluation",
     "observabilityadmin:StopTelemetryEvaluationForOrganization",
+    "observabilityadmin:StopThirdPartyTelemetryEnrichment",
     "observabilityadmin:TagResource",
     "observabilityadmin:TestTelemetryPipeline",
     "observabilityadmin:UntagResource",
@@ -52126,6 +52674,7 @@ const IAM_ACTIONS = [
     "observabilityadmin:ValidateTelemetryPipelineConfiguration",
     "odb:AcceptMarketplaceRegistration",
     "odb:AssociateIamRoleToResource",
+    "odb:AssociateVirtualMachinesToCloudVmCluster",
     "odb:AssociateVirtualMachinesToExadbVmCluster",
     "odb:CreateAutonomousDatabase",
     "odb:CreateAutonomousDatabaseBackup",
@@ -52153,6 +52702,7 @@ const IAM_ACTIONS = [
     "odb:DeleteOdbPeeringConnection",
     "odb:DeleteResourcePolicy",
     "odb:DisassociateIamRoleFromResource",
+    "odb:DisassociateVirtualMachinesFromCloudVmCluster",
     "odb:DisassociateVirtualMachinesFromExadbVmCluster",
     "odb:FailoverAutonomousDatabase",
     "odb:GetAutonomousDatabase",
@@ -52207,7 +52757,10 @@ const IAM_ACTIONS = [
     "odb:UntagResource",
     "odb:UpdateAutonomousDatabase",
     "odb:UpdateAutonomousDatabaseBackup",
+    "odb:UpdateCloudAutonomousVmCluster",
     "odb:UpdateCloudExadataInfrastructure",
+    "odb:UpdateCloudExadataInfrastructureStorageCapacity",
+    "odb:UpdateCloudVmCluster",
     "odb:UpdateExadbVmCluster",
     "odb:UpdateExascaleCloudExadataInfrastructure",
     "odb:UpdateExascaleDbStorageVault",
@@ -52217,6 +52770,7 @@ const IAM_ACTIONS = [
     "odb:UpdateOutboundIntegration",
     "omics:AbortMultipartReadSetUpload",
     "omics:AcceptShare",
+    "omics:AuthorizeRunProcessing",
     "omics:BatchDeleteReadSet",
     "omics:CancelAnnotationImportJob",
     "omics:CancelRun",
@@ -52540,6 +53094,26 @@ const IAM_ACTIONS = [
     "osis:UntagResource",
     "osis:UpdatePipeline",
     "osis:ValidatePipeline",
+    "osm:BatchGetEvent",
+    "osm:CreateEvent",
+    "osm:CreateMemory",
+    "osm:CreateSpace",
+    "osm:DeleteEvent",
+    "osm:DeleteMemory",
+    "osm:DeleteSpace",
+    "osm:GetEvent",
+    "osm:GetMemory",
+    "osm:GetSpace",
+    "osm:ListEvents",
+    "osm:ListMemories",
+    "osm:ListSpaces",
+    "osm:ListTagsForResource",
+    "osm:SearchEvents",
+    "osm:SearchMemories",
+    "osm:TagResource",
+    "osm:UntagResource",
+    "osm:UpdateMemory",
+    "osm:UpdateSpace",
     "outposts:CancelCapacityTask",
     "outposts:CancelOrder",
     "outposts:CreateOrder",
@@ -52633,18 +53207,28 @@ const IAM_ACTIONS = [
     "partnercentral:AssignOpportunity",
     "partnercentral:AssociateAwsTrainingCertificationEmailDomain",
     "partnercentral:AssociateBenefitApplicationResource",
+    "partnercentral:AssociateBusinessPlan",
     "partnercentral:AssociateOpportunity",
+    "partnercentral:BatchCreateCampaignAsset",
     "partnercentral:CancelBenefitApplication",
+    "partnercentral:CancelBusinessPlan",
+    "partnercentral:CancelBusinessPlanSubmissionTask",
+    "partnercentral:CancelChannelContract",
     "partnercentral:CancelChannelHandshake",
     "partnercentral:CancelConnection",
     "partnercentral:CancelConnectionInvitation",
     "partnercentral:CancelProfileUpdateTask",
     "partnercentral:CreateBenefitApplication",
     "partnercentral:CreateBusinessPlan",
+    "partnercentral:CreateBusinessPlanItem",
+    "partnercentral:CreateCampaign",
+    "partnercentral:CreateChannelContract",
     "partnercentral:CreateChannelHandshake",
     "partnercentral:CreateCollaborationChannelMembers",
     "partnercentral:CreateCollaborationChannelRequest",
     "partnercentral:CreateConnectionInvitation",
+    "partnercentral:CreateCustomerAccount",
+    "partnercentral:CreateDataSubscription",
     "partnercentral:CreateEngagement",
     "partnercentral:CreateEngagementContext",
     "partnercentral:CreateEngagementInvitation",
@@ -52657,11 +53241,21 @@ const IAM_ACTIONS = [
     "partnercentral:CreateResourceSnapshot",
     "partnercentral:CreateResourceSnapshotJob",
     "partnercentral:CreateRevenueAttribution",
+    "partnercentral:CreateSocialConnectionAuthorizationUrl",
+    "partnercentral:DeactivateCampaignAsset",
+    "partnercentral:DeleteBusinessPlanAttachment",
+    "partnercentral:DeleteBusinessPlanItem",
+    "partnercentral:DeleteCampaign",
+    "partnercentral:DeleteCampaignAsset",
+    "partnercentral:DeleteCustomerAccount",
+    "partnercentral:DeleteDataSubscription",
     "partnercentral:DeleteProgramManagementAccount",
     "partnercentral:DeleteRelationship",
     "partnercentral:DeleteResourceSnapshotJob",
+    "partnercentral:DeleteSocialConnection",
     "partnercentral:DisassociateAwsTrainingCertificationEmailDomain",
     "partnercentral:DisassociateBenefitApplicationResource",
+    "partnercentral:DisassociateBusinessPlan",
     "partnercentral:DisassociateOpportunity",
     "partnercentral:EnrollInPartnerPath",
     "partnercentral:GetAllianceLeadContact",
@@ -52670,20 +53264,39 @@ const IAM_ACTIONS = [
     "partnercentral:GetBenefitAllocation",
     "partnercentral:GetBenefitApplication",
     "partnercentral:GetBusinessPlan",
+    "partnercentral:GetBusinessPlanAttachment",
+    "partnercentral:GetBusinessPlanAttachmentImportTask",
+    "partnercentral:GetBusinessPlanItem",
+    "partnercentral:GetBusinessPlanItemSchema",
+    "partnercentral:GetBusinessPlanSettings",
+    "partnercentral:GetBusinessPlanSubmissionTask",
+    "partnercentral:GetCampaign",
+    "partnercentral:GetCampaignAsset",
+    "partnercentral:GetCampaignAssetActivationTask",
+    "partnercentral:GetCampaignAssetExportTask",
+    "partnercentral:GetCampaignTemplate",
+    "partnercentral:GetChannelContract",
     "partnercentral:GetCollaborationChannel",
     "partnercentral:GetConnection",
     "partnercentral:GetConnectionInvitation",
     "partnercentral:GetConnectionPreferences",
+    "partnercentral:GetCustomerAccount",
+    "partnercentral:GetCustomerAccountBulkJob",
+    "partnercentral:GetCustomerAccountBulkJobReportUrl",
+    "partnercentral:GetCustomerAccountStatistics",
+    "partnercentral:GetDataSubscription",
     "partnercentral:GetEngagement",
     "partnercentral:GetEngagementInvitation",
     "partnercentral:GetMarketplaceRevenueShare",
     "partnercentral:GetMarketplaceRevenueShareAllocation",
     "partnercentral:GetOpportunity",
+    "partnercentral:GetOpportunityBulkJobReportUrl",
     "partnercentral:GetPartner",
     "partnercentral:GetPartnerCentralContentDocument",
     "partnercentral:GetPartnerCentralContentMetadata",
     "partnercentral:GetPartnerDashboard",
     "partnercentral:GetPartnerProfile",
+    "partnercentral:GetPartnerReportingData",
     "partnercentral:GetProfileUpdateTask",
     "partnercentral:GetProfileVisibility",
     "partnercentral:GetProgramManagementAccount",
@@ -52702,13 +53315,26 @@ const IAM_ACTIONS = [
     "partnercentral:ListBenefitAllocations",
     "partnercentral:ListBenefitApplications",
     "partnercentral:ListBenefits",
+    "partnercentral:ListBusinessPlanAssociations",
+    "partnercentral:ListBusinessPlanAttachmentImportTasks",
+    "partnercentral:ListBusinessPlanAttachments",
+    "partnercentral:ListBusinessPlanHistory",
+    "partnercentral:ListBusinessPlanItems",
+    "partnercentral:ListBusinessPlanSubmissionTasks",
     "partnercentral:ListBusinessPlans",
+    "partnercentral:ListCampaignAssets",
+    "partnercentral:ListCampaigns",
+    "partnercentral:ListChannelContracts",
     "partnercentral:ListChannelHandshakes",
     "partnercentral:ListCollaborationChannels",
     "partnercentral:ListConnectionInvitations",
     "partnercentral:ListConnections",
+    "partnercentral:ListCustomerAccountBulkJobResults",
+    "partnercentral:ListCustomerAccountBulkJobs",
+    "partnercentral:ListDataSubscriptions",
     "partnercentral:ListEngagementByAcceptingInvitationTasks",
     "partnercentral:ListEngagementFromOpportunityTasks",
+    "partnercentral:ListEngagementGroups",
     "partnercentral:ListEngagementInvitations",
     "partnercentral:ListEngagementMembers",
     "partnercentral:ListEngagementResourceAssociations",
@@ -52716,6 +53342,8 @@ const IAM_ACTIONS = [
     "partnercentral:ListMarketplaceRevenueShareAllocations",
     "partnercentral:ListMarketplaceRevenueShares",
     "partnercentral:ListOpportunities",
+    "partnercentral:ListOpportunityBulkJobResults",
+    "partnercentral:ListOpportunityBulkJobs",
     "partnercentral:ListOpportunityFromEngagementTasks",
     "partnercentral:ListPartnerCentralContent",
     "partnercentral:ListPartnerPaths",
@@ -52727,22 +53355,33 @@ const IAM_ACTIONS = [
     "partnercentral:ListResourceSnapshots",
     "partnercentral:ListRevenueAttributionAllocations",
     "partnercentral:ListRevenueAttributions",
+    "partnercentral:ListSocialConnections",
     "partnercentral:ListSolutions",
     "partnercentral:ListTagsForResource",
     "partnercentral:PutAllianceLeadContact",
     "partnercentral:PutBusinessPlan",
+    "partnercentral:PutBusinessPlanSettings",
     "partnercentral:PutProfileVisibility",
     "partnercentral:PutSellingSystemSettings",
     "partnercentral:RecallBenefitApplication",
     "partnercentral:RejectChannelHandshake",
     "partnercentral:RejectConnectionInvitation",
     "partnercentral:RejectEngagementInvitation",
+    "partnercentral:SearchCampaignTemplates",
+    "partnercentral:SearchCustomerAccounts",
+    "partnercentral:SearchEngagements",
     "partnercentral:SearchOpportunities",
     "partnercentral:SearchPartnerCentralContent",
     "partnercentral:SearchPartnerProfiles",
     "partnercentral:SendEmailVerificationCode",
+    "partnercentral:StartBusinessPlanAttachmentImportTask",
+    "partnercentral:StartBusinessPlanSubmissionTask",
+    "partnercentral:StartCampaignAssetActivationTask",
+    "partnercentral:StartCampaignAssetExportTask",
+    "partnercentral:StartCustomerAccountBulkJob",
     "partnercentral:StartEngagementByAcceptingInvitationTask",
     "partnercentral:StartEngagementFromOpportunityTask",
+    "partnercentral:StartOpportunityBulkJob",
     "partnercentral:StartOpportunityFromEngagementTask",
     "partnercentral:StartProfileUpdateTask",
     "partnercentral:StartProspectingFromEngagementTask",
@@ -52757,8 +53396,14 @@ const IAM_ACTIONS = [
     "partnercentral:TagResource",
     "partnercentral:UntagResource",
     "partnercentral:UpdateBenefitApplication",
+    "partnercentral:UpdateBusinessPlan",
+    "partnercentral:UpdateBusinessPlanItem",
+    "partnercentral:UpdateCampaign",
+    "partnercentral:UpdateCampaignAsset",
     "partnercentral:UpdateConnectionPreferences",
+    "partnercentral:UpdateCustomerAccount",
     "partnercentral:UpdateEngagementContext",
+    "partnercentral:UpdateMarketplaceRevenueShare",
     "partnercentral:UpdateMarketplaceRevenueShareAllocation",
     "partnercentral:UpdateOpportunity",
     "partnercentral:UpdateProgramManagementAccount",
@@ -52813,15 +53458,23 @@ const IAM_ACTIONS = [
     "payment-cryptography:VerifyMac",
     "payment-cryptography:VerifyPinData",
     "payments:AcceptFinancingApplicationTerms",
+    "payments:BatchGetFinancialRecord",
+    "payments:CreateConnectedAccount",
     "payments:CreateFinancingApplication",
     "payments:CreatePaymentInstrument",
+    "payments:DeleteConnectedAccount",
     "payments:DeletePaymentInstrument",
+    "payments:GetAccountBalance",
+    "payments:GetConnectedAccount",
+    "payments:GetFinancialRecord",
     "payments:GetFinancingApplication",
     "payments:GetFinancingLine",
     "payments:GetFinancingLineWithdrawal",
     "payments:GetFinancingOption",
     "payments:GetPaymentInstrument",
     "payments:GetPaymentStatus",
+    "payments:ListConnectedAccounts",
+    "payments:ListFinancialRecords",
     "payments:ListFinancingApplications",
     "payments:ListFinancingLineWithdrawals",
     "payments:ListFinancingLines",
@@ -53000,16 +53653,22 @@ const IAM_ACTIONS = [
     "pipes:TagResource",
     "pipes:UntagResource",
     "pipes:UpdatePipe",
+    "polly:CreateVoice",
     "polly:DeleteLexicon",
+    "polly:DeleteVoice",
     "polly:DescribeVoices",
     "polly:GetLexicon",
     "polly:GetSpeechSynthesisTask",
+    "polly:GetVoice",
     "polly:ListLexicons",
     "polly:ListSpeechSynthesisTasks",
+    "polly:ListTagsForResource",
     "polly:PutLexicon",
     "polly:StartSpeechSynthesisStream",
     "polly:StartSpeechSynthesisTask",
     "polly:SynthesizeSpeech",
+    "polly:TagResource",
+    "polly:UntagResource",
     "pricing:DescribeServices",
     "pricing:GetAttributeValues",
     "pricing:GetPriceListFileUrl",
@@ -53522,13 +54181,18 @@ const IAM_ACTIONS = [
     "qldb:UpdateLedgerPermissionsMode",
     "quicksight:AccountConfigurations",
     "quicksight:AllowVendedLogDeliveryForResource",
+    "quicksight:AuthorizeOAuthAccess",
     "quicksight:BatchCreateTopicReviewedAnswer",
     "quicksight:BatchDeleteKnowledgeBase",
+    "quicksight:BatchDeletePolicyAssignmentByPolicy",
     "quicksight:BatchDeleteTopicReviewedAnswer",
     "quicksight:BatchDescribeUserLimits",
     "quicksight:BatchGetPreferences",
+    "quicksight:BatchPutPolicyAssignmentByPolicy",
     "quicksight:BatchUpdatePreferences",
     "quicksight:CancelIngestion",
+    "quicksight:CreateAccessControlApplication",
+    "quicksight:CreateAccessControlApplicationSecret",
     "quicksight:CreateAccountCustomization",
     "quicksight:CreateAccountSubscription",
     "quicksight:CreateActionConnector",
@@ -53551,11 +54215,14 @@ const IAM_ACTIONS = [
     "quicksight:CreateGroup",
     "quicksight:CreateGroupMembership",
     "quicksight:CreateIAMPolicyAssignment",
+    "quicksight:CreateInboundConnector",
     "quicksight:CreateIngestion",
     "quicksight:CreateKnowledgeBase",
+    "quicksight:CreateKnowledgeBaseRefreshSchedule",
     "quicksight:CreateLimitsProfile",
     "quicksight:CreateNamespace",
     "quicksight:CreateOAuthClientApplication",
+    "quicksight:CreateOAuthToken",
     "quicksight:CreateReader",
     "quicksight:CreateRefreshSchedule",
     "quicksight:CreateRoleMembership",
@@ -53568,6 +54235,8 @@ const IAM_ACTIONS = [
     "quicksight:CreateTopicRefreshSchedule",
     "quicksight:CreateUser",
     "quicksight:CreateVPCConnection",
+    "quicksight:DeleteAccessControlApplication",
+    "quicksight:DeleteAccessControlApplicationSecret",
     "quicksight:DeleteAccountCustomPermission",
     "quicksight:DeleteAccountCustomization",
     "quicksight:DeleteAccountSubscription",
@@ -53595,10 +54264,13 @@ const IAM_ACTIONS = [
     "quicksight:DeleteGroupMembership",
     "quicksight:DeleteIAMPolicyAssignment",
     "quicksight:DeleteIdentityPropagationConfig",
+    "quicksight:DeleteInboundConnector",
     "quicksight:DeleteKnowledgeBase",
+    "quicksight:DeleteKnowledgeBaseRefreshSchedule",
     "quicksight:DeleteLimitsProfile",
     "quicksight:DeleteNamespace",
     "quicksight:DeleteOAuthClientApplication",
+    "quicksight:DeletePolicyAssignment",
     "quicksight:DeleteRefreshSchedule",
     "quicksight:DeleteRoleCustomPermission",
     "quicksight:DeleteRoleMembership",
@@ -53613,6 +54285,7 @@ const IAM_ACTIONS = [
     "quicksight:DeleteUserByPrincipalId",
     "quicksight:DeleteUserCustomPermission",
     "quicksight:DeleteVPCConnection",
+    "quicksight:DescribeAccessControlApplication",
     "quicksight:DescribeAccountCustomPermission",
     "quicksight:DescribeAccountCustomization",
     "quicksight:DescribeAccountSettings",
@@ -53658,11 +54331,13 @@ const IAM_ACTIONS = [
     "quicksight:DescribeGroup",
     "quicksight:DescribeGroupMembership",
     "quicksight:DescribeIAMPolicyAssignment",
+    "quicksight:DescribeInboundConnector",
     "quicksight:DescribeIngestion",
     "quicksight:DescribeIpRestriction",
     "quicksight:DescribeKeyRegistration",
     "quicksight:DescribeKnowledgeBase",
     "quicksight:DescribeKnowledgeBasePermissions",
+    "quicksight:DescribeKnowledgeBaseRefreshSchedule",
     "quicksight:DescribeLimitsProfile",
     "quicksight:DescribeNamespace",
     "quicksight:DescribeOAuthClientApplication",
@@ -53670,6 +54345,7 @@ const IAM_ACTIONS = [
     "quicksight:DescribeQuickIndexCapacity",
     "quicksight:DescribeQuickSightQSearchConfiguration",
     "quicksight:DescribeRefreshSchedule",
+    "quicksight:DescribeResourcePermissions",
     "quicksight:DescribeRoleCustomPermission",
     "quicksight:DescribeSelfUpgradeConfiguration",
     "quicksight:DescribeSpace",
@@ -53693,11 +54369,14 @@ const IAM_ACTIONS = [
     "quicksight:GetAuthCode",
     "quicksight:GetCustomPermissionsSummary",
     "quicksight:GetDashboardEmbedUrl",
+    "quicksight:GetEffectiveCustomPermissions",
     "quicksight:GetFlowMetadata",
     "quicksight:GetFlowPermissions",
     "quicksight:GetGroupMapping",
     "quicksight:GetIdentityContext",
+    "quicksight:GetPolicyAssignment",
     "quicksight:GetSessionEmbedUrl",
+    "quicksight:ListAccessControlApplications",
     "quicksight:ListActionConnectors",
     "quicksight:ListAgents",
     "quicksight:ListAnalyses",
@@ -53726,12 +54405,16 @@ const IAM_ACTIONS = [
     "quicksight:ListIAMPolicyAssignments",
     "quicksight:ListIAMPolicyAssignmentsForUser",
     "quicksight:ListIdentityPropagationConfigs",
+    "quicksight:ListInboundConnectorApplicationAssociations",
+    "quicksight:ListInboundConnectors",
     "quicksight:ListIngestions",
     "quicksight:ListKMSKeysForUser",
+    "quicksight:ListKnowledgeBaseRefreshSchedules",
     "quicksight:ListKnowledgeBases",
     "quicksight:ListLimitsProfiles",
     "quicksight:ListNamespaces",
     "quicksight:ListOAuthClientApplications",
+    "quicksight:ListPrincipalsForPolicy",
     "quicksight:ListRefreshSchedules",
     "quicksight:ListRoleMemberships",
     "quicksight:ListSelfUpgrades",
@@ -53756,11 +54439,13 @@ const IAM_ACTIONS = [
     "quicksight:PassTopic",
     "quicksight:PredictQAResults",
     "quicksight:PutDataSetRefreshProperties",
+    "quicksight:PutPolicyAssignment",
     "quicksight:QuickSuiteUsageMetrics",
     "quicksight:RegisterCustomerManagedKey",
     "quicksight:RegisterUser",
     "quicksight:RemoveCustomerManagedKey",
     "quicksight:RestoreAnalysis",
+    "quicksight:RevokeOAuthToken",
     "quicksight:ScopeDownPolicy",
     "quicksight:SearchActionConnectors",
     "quicksight:SearchAgents",
@@ -53790,6 +54475,8 @@ const IAM_ACTIONS = [
     "quicksight:UnpublishFlow",
     "quicksight:Unsubscribe",
     "quicksight:UntagResource",
+    "quicksight:UpdateAccessControlApplication",
+    "quicksight:UpdateAccessControlApplicationSecret",
     "quicksight:UpdateAccountCustomPermission",
     "quicksight:UpdateAccountCustomization",
     "quicksight:UpdateAccountSettings",
@@ -53829,10 +54516,13 @@ const IAM_ACTIONS = [
     "quicksight:UpdateGroup",
     "quicksight:UpdateIAMPolicyAssignment",
     "quicksight:UpdateIdentityPropagationConfig",
+    "quicksight:UpdateInboundConnector",
+    "quicksight:UpdateInboundConnectorApplicationAssociations",
     "quicksight:UpdateIpRestriction",
     "quicksight:UpdateKeyRegistration",
     "quicksight:UpdateKnowledgeBase",
     "quicksight:UpdateKnowledgeBasePermissions",
+    "quicksight:UpdateKnowledgeBaseRefreshSchedule",
     "quicksight:UpdateLimitsProfile",
     "quicksight:UpdateOAuthClientApplication",
     "quicksight:UpdatePublicSharingSettings",
@@ -53866,12 +54556,14 @@ const IAM_ACTIONS = [
     "ram:CreatePermission",
     "ram:CreatePermissionVersion",
     "ram:CreateResourceShare",
+    "ram:DeleteCustomerManagedPermissionPolicy",
     "ram:DeletePermission",
     "ram:DeletePermissionVersion",
     "ram:DeleteResourceShare",
     "ram:DisassociateResourceShare",
     "ram:DisassociateResourceSharePermission",
     "ram:EnableSharingWithAwsOrganization",
+    "ram:GetCustomerManagedPermissionPolicy",
     "ram:GetPermission",
     "ram:GetResourcePolicies",
     "ram:GetResourceShareAssociations",
@@ -53889,11 +54581,13 @@ const IAM_ACTIONS = [
     "ram:ListSourceAssociations",
     "ram:PromotePermissionCreatedFromPolicy",
     "ram:PromoteResourceShareCreatedFromPolicy",
+    "ram:PutCustomerManagedPermissionPolicy",
     "ram:RejectResourceShareInvitation",
     "ram:ReplacePermissionAssociations",
     "ram:SetDefaultPermissionVersion",
     "ram:TagResource",
     "ram:UntagResource",
+    "ram:UpdatePermission",
     "ram:UpdateResourceShare",
     "rbin:CreateRule",
     "rbin:DeleteRule",
@@ -54017,13 +54711,18 @@ const IAM_ACTIONS = [
     "rds:DescribeRecommendations",
     "rds:DescribeReservedDBInstances",
     "rds:DescribeReservedDBInstancesOfferings",
+    "rds:DescribeSchemas",
     "rds:DescribeSourceRegions",
     "rds:DescribeTenantDatabases",
     "rds:DescribeValidDBInstanceModifications",
     "rds:DisableHttpEndpoint",
+    "rds:DisableInternetAccessGateway",
+    "rds:DisableVpcNetworking",
     "rds:DownloadCompleteDBLogFile",
     "rds:DownloadDBLogFilePortion",
     "rds:EnableHttpEndpoint",
+    "rds:EnableInternetAccessGateway",
+    "rds:EnableVpcNetworking",
     "rds:FailoverDBCluster",
     "rds:FailoverGlobalCluster",
     "rds:ListTagsForResource",
@@ -54292,6 +54991,7 @@ const IAM_ACTIONS = [
     "redshift:ListSavedQueries",
     "redshift:ListSchemas",
     "redshift:ListTables",
+    "redshift:ModifyAccountAttributes",
     "redshift:ModifyAquaConfiguration",
     "redshift:ModifyAuthenticationProfile",
     "redshift:ModifyAutonomicsDenylist",
@@ -54458,6 +55158,7 @@ const IAM_ACTIONS = [
     "researchstudio:DeletePrincipal",
     "researchstudio:GetApplication",
     "researchstudio:ListApplications",
+    "researchstudio:UpdateApplication",
     "resiliencehub:AcceptResourceGroupingRecommendations",
     "resiliencehub:AddDraftAppVersionResourceMappings",
     "resiliencehub:BatchUpdateRecommendationStatus",
@@ -54820,9 +55521,12 @@ const IAM_ACTIONS = [
     "route53:ChangeTagsForResource",
     "route53:CreateCidrCollection",
     "route53:CreateHealthCheck",
+    "route53:CreateHealthCheckSource",
     "route53:CreateHostedZone",
+    "route53:CreateIpGuardrailPolicy",
     "route53:CreateKeySigningKey",
     "route53:CreateQueryLoggingConfig",
+    "route53:CreateResourceRecordSetProtections",
     "route53:CreateReusableDelegationSet",
     "route53:CreateTrafficPolicy",
     "route53:CreateTrafficPolicyInstance",
@@ -54831,9 +55535,12 @@ const IAM_ACTIONS = [
     "route53:DeactivateKeySigningKey",
     "route53:DeleteCidrCollection",
     "route53:DeleteHealthCheck",
+    "route53:DeleteHealthCheckSource",
     "route53:DeleteHostedZone",
+    "route53:DeleteIpGuardrailPolicy",
     "route53:DeleteKeySigningKey",
     "route53:DeleteQueryLoggingConfig",
+    "route53:DeleteResourceRecordSetProtections",
     "route53:DeleteReusableDelegationSet",
     "route53:DeleteTrafficPolicy",
     "route53:DeleteTrafficPolicyInstance",
@@ -54849,10 +55556,13 @@ const IAM_ACTIONS = [
     "route53:GetHealthCheck",
     "route53:GetHealthCheckCount",
     "route53:GetHealthCheckLastFailureReason",
+    "route53:GetHealthCheckSource",
     "route53:GetHealthCheckStatus",
     "route53:GetHostedZone",
+    "route53:GetHostedZoneChangeBatch",
     "route53:GetHostedZoneCount",
     "route53:GetHostedZoneLimit",
+    "route53:GetIpGuardrailPolicy",
     "route53:GetQueryLoggingConfig",
     "route53:GetReusableDelegationSet",
     "route53:GetReusableDelegationSetLimit",
@@ -54863,11 +55573,16 @@ const IAM_ACTIONS = [
     "route53:ListCidrCollections",
     "route53:ListCidrLocations",
     "route53:ListGeoLocations",
+    "route53:ListHealthCheckSources",
     "route53:ListHealthChecks",
+    "route53:ListHealthChecksBySource",
+    "route53:ListHostedZoneChangeBatches",
     "route53:ListHostedZones",
     "route53:ListHostedZonesByName",
     "route53:ListHostedZonesByVPC",
+    "route53:ListIpGuardrailPolicies",
     "route53:ListQueryLoggingConfigs",
+    "route53:ListResourceRecordSetProtections",
     "route53:ListResourceRecordSets",
     "route53:ListReusableDelegationSets",
     "route53:ListTagsForResource",
@@ -54882,6 +55597,8 @@ const IAM_ACTIONS = [
     "route53:UpdateHealthCheck",
     "route53:UpdateHostedZoneComment",
     "route53:UpdateHostedZoneFeatures",
+    "route53:UpdateHostedZoneTier",
+    "route53:UpdateIpGuardrailPolicy",
     "route53:UpdateTrafficPolicyComment",
     "route53:UpdateTrafficPolicyInstance",
     "route53domains:AcceptDomainTransferFromAnotherAwsAccount",
@@ -54911,6 +55628,7 @@ const IAM_ACTIONS = [
     "route53domains:RenewDomain",
     "route53domains:ResendContactReachabilityEmail",
     "route53domains:ResendOperationAuthorization",
+    "route53domains:RestoreDomain",
     "route53domains:RetrieveDomainAuthCode",
     "route53domains:TransferDomain",
     "route53domains:TransferDomainToAnotherAwsAccount",
@@ -54926,12 +55644,14 @@ const IAM_ACTIONS = [
     "route53globalresolver:BatchUpdateFirewallRule",
     "route53globalresolver:CreateAccessSource",
     "route53globalresolver:CreateAccessToken",
+    "route53globalresolver:CreateCoreNetworkEndpoint",
     "route53globalresolver:CreateDNSView",
     "route53globalresolver:CreateFirewallDomainList",
     "route53globalresolver:CreateFirewallRule",
     "route53globalresolver:CreateGlobalResolver",
     "route53globalresolver:DeleteAccessSource",
     "route53globalresolver:DeleteAccessToken",
+    "route53globalresolver:DeleteCoreNetworkEndpoint",
     "route53globalresolver:DeleteDNSView",
     "route53globalresolver:DeleteFirewallDomainList",
     "route53globalresolver:DeleteFirewallRule",
@@ -54941,6 +55661,7 @@ const IAM_ACTIONS = [
     "route53globalresolver:EnableDNSView",
     "route53globalresolver:GetAccessSource",
     "route53globalresolver:GetAccessToken",
+    "route53globalresolver:GetCoreNetworkEndpoint",
     "route53globalresolver:GetDNSView",
     "route53globalresolver:GetFirewallDomainList",
     "route53globalresolver:GetFirewallRule",
@@ -54950,6 +55671,7 @@ const IAM_ACTIONS = [
     "route53globalresolver:ImportFirewallDomains",
     "route53globalresolver:ListAccessSources",
     "route53globalresolver:ListAccessTokens",
+    "route53globalresolver:ListCoreNetworkEndpoints",
     "route53globalresolver:ListDNSViews",
     "route53globalresolver:ListFirewallDomainLists",
     "route53globalresolver:ListFirewallDomains",
@@ -54957,11 +55679,13 @@ const IAM_ACTIONS = [
     "route53globalresolver:ListGlobalResolvers",
     "route53globalresolver:ListHostedZoneAssociations",
     "route53globalresolver:ListManagedFirewallDomainLists",
+    "route53globalresolver:ListSharedDNSViews",
     "route53globalresolver:ListTagsForResource",
     "route53globalresolver:TagResource",
     "route53globalresolver:UntagResource",
     "route53globalresolver:UpdateAccessSource",
     "route53globalresolver:UpdateAccessToken",
+    "route53globalresolver:UpdateCoreNetworkEndpoint",
     "route53globalresolver:UpdateDNSView",
     "route53globalresolver:UpdateFirewallDomains",
     "route53globalresolver:UpdateFirewallRule",
@@ -54984,6 +55708,7 @@ const IAM_ACTIONS = [
     "route53profiles:PutProfilePolicy",
     "route53profiles:TagResource",
     "route53profiles:UntagResource",
+    "route53profiles:UpdateProfileAssociation",
     "route53profiles:UpdateProfileResourceAssociation",
     "route53resolver:AssociateFirewallRuleGroup",
     "route53resolver:AssociateFirewallRuleGroupWithService",
@@ -55027,6 +55752,7 @@ const IAM_ACTIONS = [
     "route53resolver:ListFirewallConfigs",
     "route53resolver:ListFirewallDomainLists",
     "route53resolver:ListFirewallDomains",
+    "route53resolver:ListFirewallRuleDomains",
     "route53resolver:ListFirewallRuleGroupAssociations",
     "route53resolver:ListFirewallRuleGroups",
     "route53resolver:ListFirewallRuleTypes",
@@ -55070,6 +55796,8 @@ const IAM_ACTIONS = [
     "rtbfabric:DeleteRequesterGateway",
     "rtbfabric:DeleteResponderGateway",
     "rtbfabric:DisassociateCertificate",
+    "rtbfabric:GetAvailableModule",
+    "rtbfabric:GetAvailableModuleVersion",
     "rtbfabric:GetCertificateAssociation",
     "rtbfabric:GetInboundExternalLink",
     "rtbfabric:GetLink",
@@ -55077,12 +55805,17 @@ const IAM_ACTIONS = [
     "rtbfabric:GetOutboundExternalLink",
     "rtbfabric:GetRequesterGateway",
     "rtbfabric:GetResponderGateway",
+    "rtbfabric:GetUpdate",
+    "rtbfabric:ListAvailableModuleVersions",
+    "rtbfabric:ListAvailableModules",
     "rtbfabric:ListCertificateAssociations",
     "rtbfabric:ListLinkRoutingRules",
     "rtbfabric:ListLinks",
     "rtbfabric:ListRequesterGateways",
     "rtbfabric:ListResponderGateways",
     "rtbfabric:ListTagsForResource",
+    "rtbfabric:ListUpdates",
+    "rtbfabric:PutLinkFlows",
     "rtbfabric:RejectLink",
     "rtbfabric:TagResource",
     "rtbfabric:UntagResource",
@@ -55417,6 +56150,7 @@ const IAM_ACTIONS = [
     "s3files:TagResource",
     "s3files:UntagResource",
     "s3files:UpdateMountTarget",
+    "s3tables:CompleteTableMigration",
     "s3tables:CreateNamespace",
     "s3tables:CreateTable",
     "s3tables:CreateTableBucket",
@@ -55429,10 +56163,12 @@ const IAM_ACTIONS = [
     "s3tables:DeleteTableBucketReplication",
     "s3tables:DeleteTablePolicy",
     "s3tables:DeleteTableReplication",
+    "s3tables:DisassociateTableReplication",
     "s3tables:GetNamespace",
     "s3tables:GetTable",
     "s3tables:GetTableBucket",
     "s3tables:GetTableBucketEncryption",
+    "s3tables:GetTableBucketLogging",
     "s3tables:GetTableBucketMaintenanceConfiguration",
     "s3tables:GetTableBucketMetricsConfiguration",
     "s3tables:GetTableBucketPolicy",
@@ -55443,6 +56179,7 @@ const IAM_ACTIONS = [
     "s3tables:GetTableMaintenanceConfiguration",
     "s3tables:GetTableMaintenanceJobStatus",
     "s3tables:GetTableMetadataLocation",
+    "s3tables:GetTableMigration",
     "s3tables:GetTablePolicy",
     "s3tables:GetTableRecordExpirationConfiguration",
     "s3tables:GetTableRecordExpirationJobStatus",
@@ -55451,9 +56188,11 @@ const IAM_ACTIONS = [
     "s3tables:GetTableStorageClass",
     "s3tables:ListNamespaces",
     "s3tables:ListTableBuckets",
+    "s3tables:ListTableMigrations",
     "s3tables:ListTables",
     "s3tables:ListTagsForResource",
     "s3tables:PutTableBucketEncryption",
+    "s3tables:PutTableBucketLogging",
     "s3tables:PutTableBucketMaintenanceConfiguration",
     "s3tables:PutTableBucketMetricsConfiguration",
     "s3tables:PutTableBucketPolicy",
@@ -55467,9 +56206,12 @@ const IAM_ACTIONS = [
     "s3tables:PutTableReplication",
     "s3tables:PutTableStorageClass",
     "s3tables:RenameTable",
+    "s3tables:StartTableMigration",
+    "s3tables:SyncTableMigration",
     "s3tables:TagResource",
     "s3tables:UntagResource",
     "s3tables:UpdateTableMetadataLocation",
+    "s3tables:UpdateTableMigration",
     "s3vectors:CreateIndex",
     "s3vectors:CreateVectorBucket",
     "s3vectors:DeleteIndex",
@@ -55491,6 +56233,7 @@ const IAM_ACTIONS = [
     "s3vectors:TagResource",
     "s3vectors:UntagResource",
     "s3vectors:UpdateIndexMode",
+    "s3vectors:UpdateMetadataConfiguration",
     "sagemaker-data-science-assistant:SendConversation",
     "sagemaker-geospatial:DeleteEarthObservationJob",
     "sagemaker-geospatial:DeleteVectorEnrichmentJob",
@@ -55575,6 +56318,7 @@ const IAM_ACTIONS = [
     "sagemaker-unified-studio-mcp:AuthorizeVpce",
     "sagemaker:AccessModelPackage",
     "sagemaker:AddAssociation",
+    "sagemaker:AddInferenceGateway",
     "sagemaker:AddTags",
     "sagemaker:AssociateTrialComponent",
     "sagemaker:AttachClusterNodeNetworkInterface",
@@ -55603,6 +56347,7 @@ const IAM_ACTIONS = [
     "sagemaker:CreateAutoMLJob",
     "sagemaker:CreateAutoMLJobV2",
     "sagemaker:CreateCluster",
+    "sagemaker:CreateClusterExtension",
     "sagemaker:CreateClusterSchedulerConfig",
     "sagemaker:CreateCodeRepository",
     "sagemaker:CreateCompilationJob",
@@ -55619,6 +56364,7 @@ const IAM_ACTIONS = [
     "sagemaker:CreateExperiment",
     "sagemaker:CreateFeatureGroup",
     "sagemaker:CreateFlowDefinition",
+    "sagemaker:CreateGlobalInferenceGateway",
     "sagemaker:CreateHub",
     "sagemaker:CreateHubContentPresignedUrls",
     "sagemaker:CreateHubContentReference",
@@ -55629,6 +56375,7 @@ const IAM_ACTIONS = [
     "sagemaker:CreateInferenceComponent",
     "sagemaker:CreateInferenceExperiment",
     "sagemaker:CreateInferenceRecommendationsJob",
+    "sagemaker:CreateInferenceRouter",
     "sagemaker:CreateJob",
     "sagemaker:CreateLabelingJob",
     "sagemaker:CreateLineageGroupPolicy",
@@ -55678,6 +56425,7 @@ const IAM_ACTIONS = [
     "sagemaker:DeleteArtifact",
     "sagemaker:DeleteAssociation",
     "sagemaker:DeleteCluster",
+    "sagemaker:DeleteClusterExtension",
     "sagemaker:DeleteClusterSchedulerConfig",
     "sagemaker:DeleteCodeRepository",
     "sagemaker:DeleteCompilationJob",
@@ -55690,9 +56438,11 @@ const IAM_ACTIONS = [
     "sagemaker:DeleteEdgeDeploymentStage",
     "sagemaker:DeleteEndpoint",
     "sagemaker:DeleteEndpointConfig",
+    "sagemaker:DeleteEndpointPolicy",
     "sagemaker:DeleteExperiment",
     "sagemaker:DeleteFeatureGroup",
     "sagemaker:DeleteFlowDefinition",
+    "sagemaker:DeleteGlobalInferenceGateway",
     "sagemaker:DeleteHub",
     "sagemaker:DeleteHubContent",
     "sagemaker:DeleteHubContentReference",
@@ -55703,6 +56453,7 @@ const IAM_ACTIONS = [
     "sagemaker:DeleteImageVersion",
     "sagemaker:DeleteInferenceComponent",
     "sagemaker:DeleteInferenceExperiment",
+    "sagemaker:DeleteInferenceRouter",
     "sagemaker:DeleteJob",
     "sagemaker:DeleteLineageGroupPolicy",
     "sagemaker:DeleteMlflowApp",
@@ -55747,8 +56498,10 @@ const IAM_ACTIONS = [
     "sagemaker:DescribeArtifact",
     "sagemaker:DescribeAutoMLJob",
     "sagemaker:DescribeAutoMLJobV2",
+    "sagemaker:DescribeCapacityReservation",
     "sagemaker:DescribeCluster",
     "sagemaker:DescribeClusterEvent",
+    "sagemaker:DescribeClusterExtension",
     "sagemaker:DescribeClusterInference",
     "sagemaker:DescribeClusterNode",
     "sagemaker:DescribeClusterSchedulerConfig",
@@ -55768,6 +56521,7 @@ const IAM_ACTIONS = [
     "sagemaker:DescribeFeatureGroup",
     "sagemaker:DescribeFeatureMetadata",
     "sagemaker:DescribeFlowDefinition",
+    "sagemaker:DescribeGlobalInferenceGateway",
     "sagemaker:DescribeHub",
     "sagemaker:DescribeHubContent",
     "sagemaker:DescribeHumanLoop",
@@ -55778,6 +56532,7 @@ const IAM_ACTIONS = [
     "sagemaker:DescribeInferenceComponent",
     "sagemaker:DescribeInferenceExperiment",
     "sagemaker:DescribeInferenceRecommendationsJob",
+    "sagemaker:DescribeInferenceRouter",
     "sagemaker:DescribeJob",
     "sagemaker:DescribeJobSchemaVersion",
     "sagemaker:DescribeLabelingJob",
@@ -55803,6 +56558,7 @@ const IAM_ACTIONS = [
     "sagemaker:DescribeProcessingJob",
     "sagemaker:DescribeProject",
     "sagemaker:DescribeReservedCapacity",
+    "sagemaker:DescribeResourceAssociations",
     "sagemaker:DescribeSharedModel",
     "sagemaker:DescribeSpace",
     "sagemaker:DescribeStudioLifecycleConfig",
@@ -55824,9 +56580,11 @@ const IAM_ACTIONS = [
     "sagemaker:ExecuteSamplingOperation",
     "sagemaker:ExecuteTrainingOperation",
     "sagemaker:ExtendTrainingPlan",
+    "sagemaker:GetCapacityReservationUsage",
     "sagemaker:GetDeployments",
     "sagemaker:GetDeviceFleetReport",
     "sagemaker:GetDeviceRegistration",
+    "sagemaker:GetEndpointPolicy",
     "sagemaker:GetLineageGroupPolicy",
     "sagemaker:GetModelPackageGroupPolicy",
     "sagemaker:GetRecord",
@@ -55840,6 +56598,10 @@ const IAM_ACTIONS = [
     "sagemaker:InvokeEndpoint",
     "sagemaker:InvokeEndpointAsync",
     "sagemaker:InvokeEndpointWithResponseStream",
+    "sagemaker:InvokeGlobalInferenceGateway",
+    "sagemaker:InvokeGlobalInferenceGatewayWithResponseStream",
+    "sagemaker:InvokeInferenceRouter",
+    "sagemaker:InvokeInferenceRouterAsync",
     "sagemaker:ListAIBenchmarkJobs",
     "sagemaker:ListAIRecommendationJobs",
     "sagemaker:ListAIWorkloadConfigs",
@@ -55852,7 +56614,10 @@ const IAM_ACTIONS = [
     "sagemaker:ListAssociations",
     "sagemaker:ListAutoMLJobs",
     "sagemaker:ListCandidatesForAutoMLJob",
+    "sagemaker:ListCapacityReservations",
     "sagemaker:ListClusterEvents",
+    "sagemaker:ListClusterExtensionVersions",
+    "sagemaker:ListClusterExtensions",
     "sagemaker:ListClusterNodes",
     "sagemaker:ListClusterSchedulerConfigs",
     "sagemaker:ListClusters",
@@ -55871,6 +56636,7 @@ const IAM_ACTIONS = [
     "sagemaker:ListExperiments",
     "sagemaker:ListFeatureGroups",
     "sagemaker:ListFlowDefinitions",
+    "sagemaker:ListGlobalInferenceGateways",
     "sagemaker:ListHubContentVersions",
     "sagemaker:ListHubContents",
     "sagemaker:ListHubs",
@@ -55881,8 +56647,10 @@ const IAM_ACTIONS = [
     "sagemaker:ListImages",
     "sagemaker:ListInferenceComponents",
     "sagemaker:ListInferenceExperiments",
+    "sagemaker:ListInferenceGateways",
     "sagemaker:ListInferenceRecommendationsJobSteps",
     "sagemaker:ListInferenceRecommendationsJobs",
+    "sagemaker:ListInferenceRouters",
     "sagemaker:ListJobSchemaVersions",
     "sagemaker:ListJobs",
     "sagemaker:ListLabelingJobs",
@@ -55936,12 +56704,14 @@ const IAM_ACTIONS = [
     "sagemaker:ListUserProfiles",
     "sagemaker:ListWorkforces",
     "sagemaker:ListWorkteams",
+    "sagemaker:PutEndpointPolicy",
     "sagemaker:PutLineageGroupPolicy",
     "sagemaker:PutModelPackageGroupPolicy",
     "sagemaker:PutRecord",
     "sagemaker:PutResourcePolicy",
     "sagemaker:QueryLineage",
     "sagemaker:RegisterDevices",
+    "sagemaker:RemoveInferenceGateway",
     "sagemaker:RenderUiTemplate",
     "sagemaker:RetryPipelineExecution",
     "sagemaker:Sample",
@@ -55989,6 +56759,7 @@ const IAM_ACTIONS = [
     "sagemaker:UpdateAppImageConfig",
     "sagemaker:UpdateArtifact",
     "sagemaker:UpdateCluster",
+    "sagemaker:UpdateClusterExtension",
     "sagemaker:UpdateClusterInference",
     "sagemaker:UpdateClusterSchedulerConfig",
     "sagemaker:UpdateClusterSoftware",
@@ -56003,6 +56774,7 @@ const IAM_ACTIONS = [
     "sagemaker:UpdateExperiment",
     "sagemaker:UpdateFeatureGroup",
     "sagemaker:UpdateFeatureMetadata",
+    "sagemaker:UpdateGlobalInferenceGateway",
     "sagemaker:UpdateHub",
     "sagemaker:UpdateHubContent",
     "sagemaker:UpdateHubContentReference",
@@ -56011,6 +56783,7 @@ const IAM_ACTIONS = [
     "sagemaker:UpdateInferenceComponent",
     "sagemaker:UpdateInferenceComponentRuntimeConfig",
     "sagemaker:UpdateInferenceExperiment",
+    "sagemaker:UpdateInferenceRouter",
     "sagemaker:UpdateMlflowApp",
     "sagemaker:UpdateMlflowTrackingServer",
     "sagemaker:UpdateModelCard",
@@ -56136,15 +56909,19 @@ const IAM_ACTIONS = [
     "sdb:PutAttributes",
     "sdb:Select",
     "sdb:StartDomainExport",
+    "secretsmanager:AcceptCrossAccountReplication",
+    "secretsmanager:AssociateCrossAccountReplica",
     "secretsmanager:BatchGetSecretValue",
     "secretsmanager:CancelRotateSecret",
     "secretsmanager:CreateSecret",
     "secretsmanager:DeleteResourcePolicy",
     "secretsmanager:DeleteSecret",
     "secretsmanager:DescribeSecret",
+    "secretsmanager:DisassociateCrossAccountReplica",
     "secretsmanager:GetRandomPassword",
     "secretsmanager:GetResourcePolicy",
     "secretsmanager:GetSecretValue",
+    "secretsmanager:ListResourcePolicies",
     "secretsmanager:ListSecretVersionIds",
     "secretsmanager:ListSecrets",
     "secretsmanager:PutResourcePolicy",
@@ -56241,6 +57018,7 @@ const IAM_ACTIONS = [
     "securityagent:GetDesignReviewArtifact",
     "securityagent:GetDesignReviewFeedback",
     "securityagent:GetIntegration",
+    "securityagent:GetPentestEstimate",
     "securityagent:GetProviderRegistrationManifest",
     "securityagent:GetSecurityRequirement",
     "securityagent:GetSecurityRequirementPack",
@@ -56277,12 +57055,15 @@ const IAM_ACTIONS = [
     "securityagent:ListThreatModels",
     "securityagent:ListThreats",
     "securityagent:PutDesignReviewFeedback",
+    "securityagent:ResumePentestJob",
     "securityagent:StartCodeRemediation",
     "securityagent:StartCodeReviewJob",
+    "securityagent:StartPentestEstimationRun",
     "securityagent:StartPentestJob",
     "securityagent:StartThreatModelJob",
     "securityagent:StartValidationRun",
     "securityagent:StopCodeReviewJob",
+    "securityagent:StopPentestEstimationRun",
     "securityagent:StopPentestJob",
     "securityagent:StopThreatModelJob",
     "securityagent:TagResource",
@@ -56369,6 +57150,7 @@ const IAM_ACTIONS = [
     "securityhub:GetAdministratorAccount",
     "securityhub:GetAggregatorV2",
     "securityhub:GetAutomationRuleV2",
+    "securityhub:GetCSPMOrganizationsImportStatus",
     "securityhub:GetConfigurationPolicy",
     "securityhub:GetConfigurationPolicyAssociation",
     "securityhub:GetConnector",
@@ -56395,6 +57177,9 @@ const IAM_ACTIONS = [
     "securityhub:GetResourcesTrendsV2",
     "securityhub:GetResourcesV2",
     "securityhub:GetSecurityControlDefinition",
+    "securityhub:GetSoftwareResourcesV2",
+    "securityhub:GetSoftwareStatisticsV2",
+    "securityhub:GetSoftwareV2",
     "securityhub:GetUsage",
     "securityhub:GetUsageV2",
     "securityhub:InviteMembers",
@@ -56418,6 +57203,7 @@ const IAM_ACTIONS = [
     "securityhub:ListSecurityControlDefinitions",
     "securityhub:ListStandardsControlAssociations",
     "securityhub:ListTagsForResource",
+    "securityhub:PutCSPMOrganizationsImportStatus",
     "securityhub:SendFindingEvents",
     "securityhub:SendInsightEvents",
     "securityhub:StartConfigurationPolicyAssociation",
@@ -56437,6 +57223,7 @@ const IAM_ACTIONS = [
     "securityhub:UpdateOrganizationConfiguration",
     "securityhub:UpdateSecurityControl",
     "securityhub:UpdateSecurityHubConfiguration",
+    "securityhub:UpdateSecurityHubV2",
     "securityhub:UpdateStandardsControl",
     "securitylake:CreateAwsLogSource",
     "securitylake:CreateCustomLogSource",
@@ -56819,6 +57606,7 @@ const IAM_ACTIONS = [
     "ses:ListTrafficPolicies",
     "ses:ListVerifiedEmailAddresses",
     "ses:PutAccountDedicatedIpWarmupAttributes",
+    "ses:PutAccountDeliveryAttributes",
     "ses:PutAccountDetails",
     "ses:PutAccountPricingAttributes",
     "ses:PutAccountSendingAttributes",
@@ -56894,6 +57682,7 @@ const IAM_ACTIONS = [
     "ses:VerifyDomainIdentity",
     "ses:VerifyEmailAddress",
     "ses:VerifyEmailIdentity",
+    "shield:AllowVendedLogDeliveryForResource",
     "shield:AssociateDRTLogBucket",
     "shield:AssociateDRTRole",
     "shield:AssociateHealthCheck",
@@ -56954,7 +57743,9 @@ const IAM_ACTIONS = [
     "signer:UntagResource",
     "signin:Authenticate",
     "signin:AuthorizeOAuth2Access",
+    "signin:BatchRevokeSessions",
     "signin:CreateAccount",
+    "signin:CreateBearerToken",
     "signin:CreateOAuth2PublicClient",
     "signin:CreateOAuth2Token",
     "signin:CreateTrustedIdentityPropagationApplicationForConsole",
@@ -56962,8 +57753,10 @@ const IAM_ACTIONS = [
     "signin:DeleteResourcePermissionStatement",
     "signin:GetConsoleAuthorizationConfiguration",
     "signin:GetResourcePolicy",
+    "signin:GetSession",
     "signin:IntrospectOAuth2Token",
     "signin:ListResourcePermissionStatements",
+    "signin:ListSessions",
     "signin:ListTrustedIdentityPropagationApplicationsForConsole",
     "signin:PutConsoleAuthorizationConfiguration",
     "signin:PutResourcePermissionStatement",
@@ -57503,6 +58296,7 @@ const IAM_ACTIONS = [
     "ssm:DeletePatchBaseline",
     "ssm:DeleteResourceDataSync",
     "ssm:DeleteResourcePolicy",
+    "ssm:DeregisterDefaultHostManagementConfiguration",
     "ssm:DeregisterManagedInstance",
     "ssm:DeregisterPatchBaselineForPatchGroup",
     "ssm:DeregisterTargetFromMaintenanceWindow",
@@ -57601,6 +58395,7 @@ const IAM_ACTIONS = [
     "ssm:PutInventory",
     "ssm:PutParameter",
     "ssm:PutResourcePolicy",
+    "ssm:RegisterDefaultHostManagementConfiguration",
     "ssm:RegisterDefaultPatchBaseline",
     "ssm:RegisterManagedInstance",
     "ssm:RegisterPatchBaselineForPatchGroup",
@@ -57976,11 +58771,13 @@ const IAM_ACTIONS = [
     "sts:GetCallerIdentity",
     "sts:GetDelegatedAccessToken",
     "sts:GetFederationToken",
+    "sts:GetScopedCredentials",
     "sts:GetServiceBearerToken",
     "sts:GetSessionToken",
     "sts:GetWebIdentityToken",
     "sts:SetContext",
     "sts:SetSourceIdentity",
+    "sts:SetWebIdentityTokenScope",
     "sts:TagGetWebIdentityToken",
     "sts:TagSession",
     "support-console:CheckSubscription",
@@ -58031,6 +58828,7 @@ const IAM_ACTIONS = [
     "support:ResolveCase",
     "support:ResolveInteraction",
     "support:SearchForCases",
+    "support:SearchInteractions",
     "support:StartInteraction",
     "support:UpdateCaseSeverity",
     "support:UpdateInteraction",
@@ -58188,26 +58986,39 @@ const IAM_ACTIONS = [
     "textract:AnalyzeID",
     "textract:CreateAdapter",
     "textract:CreateAdapterVersion",
+    "textract:CreateBlueprint",
+    "textract:CreateBlueprintVersion",
+    "textract:CreateProject",
     "textract:DeleteAdapter",
     "textract:DeleteAdapterVersion",
+    "textract:DeleteBlueprint",
+    "textract:DeleteProject",
     "textract:DetectDocumentText",
     "textract:GetAdapter",
     "textract:GetAdapterVersion",
+    "textract:GetBlueprint",
     "textract:GetDocumentAnalysis",
+    "textract:GetDocumentInsights",
     "textract:GetDocumentTextDetection",
     "textract:GetExpenseAnalysis",
     "textract:GetLendingAnalysis",
     "textract:GetLendingAnalysisSummary",
+    "textract:GetProject",
     "textract:ListAdapterVersions",
     "textract:ListAdapters",
+    "textract:ListBlueprints",
+    "textract:ListProjects",
     "textract:ListTagsForResource",
     "textract:StartDocumentAnalysis",
+    "textract:StartDocumentInsights",
     "textract:StartDocumentTextDetection",
     "textract:StartExpenseAnalysis",
     "textract:StartLendingAnalysis",
     "textract:TagResource",
     "textract:UntagResource",
     "textract:UpdateAdapter",
+    "textract:UpdateBlueprint",
+    "textract:UpdateProject",
     "thinclient:CreateEnvironment",
     "thinclient:DeleteDevice",
     "thinclient:DeleteEnvironment",
@@ -58371,6 +59182,7 @@ const IAM_ACTIONS = [
     "transcribe:StartStreamTranscriptionWebSocket",
     "transcribe:StartTranscriptionJob",
     "transcribe:TagResource",
+    "transcribe:TranscribeAudio",
     "transcribe:UntagResource",
     "transcribe:UpdateCallAnalyticsCategory",
     "transcribe:UpdateLanguageModel",
@@ -58451,11 +59263,15 @@ const IAM_ACTIONS = [
     "transfer:UpdateWebAppCustomization",
     "transform-custom:BatchCreateFindings",
     "transform-custom:BatchUpdateFindings",
+    "transform-custom:CancelSkillCreationJob",
     "transform-custom:CompleteTransformationPackageUpload",
+    "transform-custom:ConnectSource",
+    "transform-custom:ContributeKnowledgeItems",
     "transform-custom:ConverseStream",
     "transform-custom:CreateAnalysis",
     "transform-custom:CreateCampaign",
     "transform-custom:CreateRemediation",
+    "transform-custom:CreateRemediationPlan",
     "transform-custom:CreateRepository",
     "transform-custom:CreateSource",
     "transform-custom:CreateTransformationPackageUrl",
@@ -58464,7 +59280,9 @@ const IAM_ACTIONS = [
     "transform-custom:DeleteFinding",
     "transform-custom:DeleteKnowledgeItem",
     "transform-custom:DeleteRemediation",
+    "transform-custom:DeleteRemediationPlan",
     "transform-custom:DeleteRepository",
+    "transform-custom:DeleteResourcePolicy",
     "transform-custom:DeleteSource",
     "transform-custom:DeleteTransformationPackage",
     "transform-custom:ExecuteTransformation",
@@ -58473,9 +59291,13 @@ const IAM_ACTIONS = [
     "transform-custom:GetCampaign",
     "transform-custom:GetFinding",
     "transform-custom:GetFindingGroups",
+    "transform-custom:GetIssueGroup",
     "transform-custom:GetKnowledgeItem",
     "transform-custom:GetRemediation",
+    "transform-custom:GetRemediationPlan",
     "transform-custom:GetRepository",
+    "transform-custom:GetResourcePolicy",
+    "transform-custom:GetSkillCreationJob",
     "transform-custom:GetSource",
     "transform-custom:GetTransformationPackageUrl",
     "transform-custom:ListAnalyses",
@@ -58483,26 +59305,36 @@ const IAM_ACTIONS = [
     "transform-custom:ListCampaignRepositories",
     "transform-custom:ListCampaigns",
     "transform-custom:ListFindings",
+    "transform-custom:ListIssueGroups",
     "transform-custom:ListKnowledgeItems",
+    "transform-custom:ListRemediationPlans",
     "transform-custom:ListRemediations",
     "transform-custom:ListRepositories",
+    "transform-custom:ListSkillCreationJobs",
     "transform-custom:ListSources",
     "transform-custom:ListTagsForResource",
     "transform-custom:ListTransformationPackageMetadata",
     "transform-custom:ListTransformationPackageShares",
+    "transform-custom:PutResourcePolicy",
+    "transform-custom:ReadRepositoryContent",
     "transform-custom:SendTelemetryEvent",
     "transform-custom:ShareTransformationPackage",
+    "transform-custom:StartSkillCreationJob",
     "transform-custom:TagResource",
     "transform-custom:UnshareTransformationPackage",
     "transform-custom:UntagResource",
     "transform-custom:UpdateAnalysis",
     "transform-custom:UpdateCampaign",
     "transform-custom:UpdateCampaignRepositoryStatus",
+    "transform-custom:UpdateIssueGroup",
     "transform-custom:UpdateKnowledgeItemConfiguration",
     "transform-custom:UpdateKnowledgeItemStatus",
     "transform-custom:UpdateRemediation",
+    "transform-custom:UpdateRemediationPlan",
     "transform-custom:UpdateRepository",
+    "transform-custom:UpdateSkillCreationJob",
     "transform-custom:UpdateSource",
+    "transform-custom:WriteRepositoryContent",
     "transform:AccessTransformProfile",
     "transform:AssociateConnectorResource",
     "transform:CreateProfile",
@@ -58513,13 +59345,18 @@ const IAM_ACTIONS = [
     "transform:GetAgent",
     "transform:GetAgentRuntimeConfiguration",
     "transform:GetConnector",
+    "transform:GetPartner",
+    "transform:GetPartnerByAccountId",
+    "transform:GetPartnerByArn",
     "transform:GetWebAppUrl",
     "transform:ListAgents",
     "transform:ListConnectors",
     "transform:ListProfiles",
     "transform:ListTagsForResource",
     "transform:PutAgentRuntimeConfiguration",
+    "transform:PutPartner",
     "transform:RejectConnector",
+    "transform:RemovePartner",
     "transform:TagResource",
     "transform:UntagResource",
     "transform:UpdateAccountSettings",
@@ -58606,6 +59443,7 @@ const IAM_ACTIONS = [
     "user-subscriptions:GetAutoTopUpRule",
     "user-subscriptions:GetCurrentPlanDetails",
     "user-subscriptions:GetEffectiveUsageLimit",
+    "user-subscriptions:GetOverageConfig",
     "user-subscriptions:GetPurchaseSession",
     "user-subscriptions:GetUsageLimitHistory",
     "user-subscriptions:ListApplicationClaims",
@@ -58613,6 +59451,7 @@ const IAM_ACTIONS = [
     "user-subscriptions:ListClaims",
     "user-subscriptions:ListEntitlements",
     "user-subscriptions:ListUsageLimits",
+    "user-subscriptions:ListUsagesAndLimits",
     "user-subscriptions:ListUserSubscriptions",
     "user-subscriptions:SetAutoTopUpRule",
     "user-subscriptions:SetOverageConfig",
@@ -58970,6 +59809,8 @@ const IAM_ACTIONS = [
     "wafv2:DisassociateWebACL",
     "wafv2:GenerateMobileSdkReleaseUrl",
     "wafv2:GetDecryptedAPIKey",
+    "wafv2:GetEvent",
+    "wafv2:GetEventActor",
     "wafv2:GetIPSet",
     "wafv2:GetLoggingConfiguration",
     "wafv2:GetManagedRuleSet",
@@ -58988,6 +59829,9 @@ const IAM_ACTIONS = [
     "wafv2:ListAPIKeys",
     "wafv2:ListAvailableManagedRuleGroupVersions",
     "wafv2:ListAvailableManagedRuleGroups",
+    "wafv2:ListEventActors",
+    "wafv2:ListEvents",
+    "wafv2:ListEventsByWebACL",
     "wafv2:ListIPSets",
     "wafv2:ListLoggingConfigurations",
     "wafv2:ListManagedRuleSets",
@@ -59015,8 +59859,11 @@ const IAM_ACTIONS = [
     "wellarchitected:AssociateLenses",
     "wellarchitected:AssociateProfiles",
     "wellarchitected:ConfigureIntegration",
+    "wellarchitected:CreateAgentBasicProfile",
     "wellarchitected:CreateAgentContext",
     "wellarchitected:CreateAgentGoal",
+    "wellarchitected:CreateAgentOrganizationalProfile",
+    "wellarchitected:CreateAgentOrganizationalReport",
     "wellarchitected:CreateAgentProfile",
     "wellarchitected:CreateLensShare",
     "wellarchitected:CreateLensVersion",
@@ -59029,7 +59876,10 @@ const IAM_ACTIONS = [
     "wellarchitected:CreateWorkloadShare",
     "wellarchitected:DeleteAgentContext",
     "wellarchitected:DeleteAgentGoal",
+    "wellarchitected:DeleteAgentOrganizationalReport",
     "wellarchitected:DeleteAgentProfile",
+    "wellarchitected:DeleteAgentProfilePolicy",
+    "wellarchitected:DeleteAgentRecommendationPolicy",
     "wellarchitected:DeleteLens",
     "wellarchitected:DeleteLensShare",
     "wellarchitected:DeleteProfile",
@@ -59043,9 +59893,14 @@ const IAM_ACTIONS = [
     "wellarchitected:ExportLens",
     "wellarchitected:GetAgentContext",
     "wellarchitected:GetAgentGoal",
+    "wellarchitected:GetAgentOrganizationalReport",
+    "wellarchitected:GetAgentOrganizationalReportData",
+    "wellarchitected:GetAgentPreferences",
     "wellarchitected:GetAgentProfile",
+    "wellarchitected:GetAgentProfilePolicy",
     "wellarchitected:GetAgentRecommendation",
     "wellarchitected:GetAgentRecommendationGeneration",
+    "wellarchitected:GetAgentRecommendationPolicy",
     "wellarchitected:GetAnswer",
     "wellarchitected:GetConsolidatedReport",
     "wellarchitected:GetGlobalSettings",
@@ -59063,6 +59918,7 @@ const IAM_ACTIONS = [
     "wellarchitected:ImportLens",
     "wellarchitected:ListAgentContexts",
     "wellarchitected:ListAgentGoals",
+    "wellarchitected:ListAgentOrganizationalReports",
     "wellarchitected:ListAgentProfiles",
     "wellarchitected:ListAgentRecommendationGenerations",
     "wellarchitected:ListAgentRecommendationItems",
@@ -59086,12 +59942,17 @@ const IAM_ACTIONS = [
     "wellarchitected:ListTemplateShares",
     "wellarchitected:ListWorkloadShares",
     "wellarchitected:ListWorkloads",
+    "wellarchitected:PutAgentPreferences",
+    "wellarchitected:PutAgentProfilePolicy",
     "wellarchitected:PutAgentRecommendationFeedback",
+    "wellarchitected:PutAgentRecommendationPolicy",
+    "wellarchitected:SendAgentOrganizationalReportDataToS3",
     "wellarchitected:StartAgentRecommendationGeneration",
     "wellarchitected:TagResource",
     "wellarchitected:UntagResource",
     "wellarchitected:UpdateAgentContext",
     "wellarchitected:UpdateAgentGoal",
+    "wellarchitected:UpdateAgentOrganizationalProfile",
     "wellarchitected:UpdateAgentProfile",
     "wellarchitected:UpdateAgentRecommendationStatus",
     "wellarchitected:UpdateAnswer",
@@ -59348,6 +60209,7 @@ const IAM_ACTIONS = [
     "worklink:UpdateDomainMetadata",
     "worklink:UpdateFleetMetadata",
     "worklink:UpdateIdentityProviderConfiguration",
+    "workload-telemetry:PutCertificateTelemetry",
     "workmail:AllowVendedLogDeliveryForResource",
     "workmail:AssociateDelegateToResource",
     "workmail:AssociateMemberToGroup",
@@ -59625,6 +60487,7 @@ const IAM_ACTIONS = [
     "workspaces:DisassociateWorkspaceApplication",
     "workspaces:GetAccountLink",
     "workspaces:GetTroubleshootingRecommendation",
+    "workspaces:GetWorkspaceProactiveRecommendation",
     "workspaces:ImportClientBranding",
     "workspaces:ImportCustomWorkspaceImage",
     "workspaces:ImportWorkspaceImage",
@@ -59633,6 +60496,8 @@ const IAM_ACTIONS = [
     "workspaces:ListAccountLinks",
     "workspaces:ListAvailableManagementCidrRanges",
     "workspaces:ListTroubleshootingRecommendations",
+    "workspaces:ListWorkspaceProactiveRecommendationResources",
+    "workspaces:ListWorkspaceProactiveRecommendations",
     "workspaces:MigrateWorkspace",
     "workspaces:ModifyAccount",
     "workspaces:ModifyCertificateBasedAuthProperties",
@@ -61127,19 +61992,34 @@ const assertValidPattern = (pattern) => {
  *
  * If the {@link MinimatchOptions.magicalBraces} option is used,
  * then braces (`{` and `}`) will be escaped.
+ *
+ * A leading `#` or `!` is escaped as well, so that the result is never a
+ * comment or a negated pattern. In `windowsPathsNoEscape` mode, a leading
+ * `!` is written as `@(!)`, because `[!` starts a negated class.
  */
 const escape_escape = (s, { windowsPathsNoEscape = false, magicalBraces = false, } = {}) => {
     // don't need to escape +@! because we escape the parens
     // that make those magic, and escaping ! as [!] isn't valid,
     // because [!]] is a valid glob class meaning not ']'.
-    if (magicalBraces) {
-        return windowsPathsNoEscape ?
-            s.replace(/[?*()[\]{}]/g, '[$&]')
-            : s.replace(/[?*()[\]\\{}]/g, '\\$&');
+    // However, at the start of the pattern, '!' negates the pattern and
+    // '#' makes it a comment, so the first character is handled below.
+    const e = magicalBraces ?
+        windowsPathsNoEscape ? s.replace(/[?*()[\]{}]/g, '[$&]')
+            : s.replace(/[?*()[\]\\{}]/g, '\\$&')
+        : windowsPathsNoEscape ? s.replace(/[?*()[\]]/g, '[$&]')
+            : s.replace(/[?*()[\]\\]/g, '\\$&');
+    const c = e.charAt(0);
+    if (c === '#') {
+        return (windowsPathsNoEscape ? '[#]' : '\\#') + e.slice(1);
     }
-    return windowsPathsNoEscape ?
-        s.replace(/[?*()[\]]/g, '[$&]')
-        : s.replace(/[?*()[\]\\]/g, '\\$&');
+    if (c === '!') {
+        // '[!]' can not be used, because '[!' starts a negated class, and
+        // '\' is a path separator in windowsPathsNoEscape mode. '@(!)'
+        // matches only '!'. If extglobs are disabled with `noext`, it
+        // matches nothing, rather than everything.
+        return (windowsPathsNoEscape ? '@(!)' : '\\!') + e.slice(1);
+    }
+    return e;
 };
 //# sourceMappingURL=escape.js.map
 ;// CONCATENATED MODULE: ./node_modules/minimatch/dist/esm/unescape.js
@@ -61163,6 +62043,10 @@ const escape_escape = (s, { windowsPathsNoEscape = false, magicalBraces = false,
  * unescaped.
  */
 const unescape_unescape = (s, { windowsPathsNoEscape = false, magicalBraces = true, } = {}) => {
+    // escape() writes a leading '!' as '@(!)' in windowsPathsNoEscape mode
+    if (windowsPathsNoEscape && s.startsWith('@(!)')) {
+        return ('!' + unescape_unescape(s.slice(4), { windowsPathsNoEscape, magicalBraces }));
+    }
     if (magicalBraces) {
         return windowsPathsNoEscape ?
             s.replace(/\[([^/\\])\]/g, '$1')
@@ -61183,33 +62067,177 @@ const unescape_unescape = (s, { windowsPathsNoEscape = false, magicalBraces = tr
 
 
 
-const minimatch = (p, pattern, options = {}) => {
+const DEFAULT_BRACE_EXPAND_MAX = 100_000;
+const DEFAULT_GLOB_STAR_RECURSION_MAX = 200;
+// avoid the annoying deprecation flag lol
+const AWE_KEY = ('allowWindow' + 'sEscape');
+const minimatch = (p, pattern, options) => {
     assertValidPattern(pattern);
     // shortcut: comments match nothing.
-    if (!options.nocomment && pattern.charAt(0) === '#') {
+    if (!options?.nocomment && pattern.charAt(0) === '#') {
         return false;
     }
     return cachedMinimatch(pattern, options).match(p);
 };
-// The Minimatch objects that minimatch() used most recently. A Map
-// keeps its keys in the order they were set, so the first key is the
-// one used least recently.
-const cache = new Map();
+// The Minimatch objects that minimatch() used most recently, by options
+// and then by pattern. When the cache is full, it becomes the old one,
+// and the objects used from the old one are moved back to a new one.
+// So it keeps 256 to 512 objects.
+// The patterns can come from users, so the cache is also bounded by
+// the total weight of the objects (see cacheWeight()), and an object
+// that is too heavy is never kept. Otherwise a few unique patterns
+// with large brace expansions would fill the heap.
+let cache = new Map();
+let oldCache = new Map();
+let cacheSize = 0;
+let cacheTotalWeight = 0;
 const cacheMax = 256;
-const cachedMinimatch = (pattern, options) => {
-    const key = pattern + '\0' + JSON.stringify(options);
-    let mm = cache.get(key);
-    if (mm) {
-        cache.delete(key);
+const cacheMaxWeight = 1 << 15;
+const cacheMaxEntryWeight = 1 << 12;
+// About the memory that a compiled object keeps: the pattern and the
+// expanded patterns, of which each row in set is made.
+const cacheWeight = (mm) => {
+    let w = mm.pattern.length;
+    for (const s of mm.globSet) {
+        w += s.length + 1;
+        if (w > cacheMaxEntryWeight)
+            break;
     }
-    else {
-        // a copy, so a later change to the options can not change it
-        mm = new Minimatch(pattern, { ...options });
-        if (cache.size >= cacheMax) {
-            cache.delete(cache.keys().next().value);
+    return w;
+};
+// tsc fails here if a new option is in neither type. Add it to
+// optionsKey() too.
+const allOptionsKeyed = true;
+void allOptionsKeyed;
+// 0, 1 or 2 for undefined, falsy or truthy.
+const tri = (v) => v === undefined ? 0
+    : v ? 2
+        : 1;
+// The weight of each boolean option's base-3 digit in the key. The
+// weights below 24 are for optimizationLevel (1), platform (3) and
+// windowsPathsNoEscape (12). tsc fails here if a boolean option is
+// not in the list.
+const booleanWeights = new Map(Object.keys({
+    nobrace: 0,
+    nocomment: 0,
+    nonegate: 0,
+    noglobstar: 0,
+    noext: 0,
+    nonull: 0,
+    partial: 0,
+    dot: 0,
+    nocase: 0,
+    nocaseMagicOnly: 0,
+    magicalBraces: 0,
+    matchBase: 0,
+    flipNegate: 0,
+    preserveMultipleSlashes: 0,
+    windowsNoMagicRoot: 0,
+}).map((k, i) => [k, 24 * 3 ** i]));
+// The cache key for a set of options. It is a number, unless an
+// option is set to a value that the number can not show, such as
+// normalize or an uncommon platform. Then it is a JSON string.
+// The defaults give 0, the same key as no options.
+// It only reads the keys that are set, so that the speed does not
+// depend on the shape of the options object.
+const optionsKey = (o) => {
+    let n = 0;
+    let wpe = false;
+    // inherited keys too, because Minimatch reads them
+    // oxlint-disable-next-line guard-for-in
+    for (const k in o) {
+        const v = o[k];
+        switch (k) {
+            // the same test as the Minimatch constructor
+            case 'windowsPathsNoEscape':
+                if (v)
+                    wpe = true;
+                break;
+            case AWE_KEY:
+                if (v === false)
+                    wpe = true;
+                break;
+            case 'platform': {
+                // the same test as the Minimatch constructor
+                const p = v || defaultPlatform;
+                if (p === defaultPlatform)
+                    break;
+                if (p === 'darwin')
+                    n += 3;
+                else if (p === 'win32')
+                    n += 6;
+                else if (p === 'linux')
+                    n += 9;
+                else
+                    return JSON.stringify(o);
+                break;
+            }
+            case 'optimizationLevel':
+                // The same tests as Minimatch: 1 when undefined, then >= 2,
+                // >= 1, or else 0. The default level 1 adds 0.
+                if (v === undefined)
+                    break;
+                n +=
+                    v >= 2 ? 1
+                        : v >= 1 ? 0
+                            : 2;
+                break;
+            case 'braceExpandMax':
+                if (v !== undefined && v !== DEFAULT_BRACE_EXPAND_MAX) {
+                    return JSON.stringify(o);
+                }
+                break;
+            case 'maxGlobstarRecursion':
+                if (v !== undefined && v !== DEFAULT_GLOB_STAR_RECURSION_MAX) {
+                    return JSON.stringify(o);
+                }
+                break;
+            case 'normalize':
+                if (v !== undefined)
+                    return JSON.stringify(o);
+                break;
+            default:
+                // unknown keys have no weight
+                n += (booleanWeights.get(k) ?? 0) * tri(v);
         }
     }
-    cache.set(key, mm);
+    return wpe ? n + 12 : n;
+};
+// A copy, so a later change to the options can not change it. Unlike
+// a spread, it keeps the inherited keys, which optionsKey() and the
+// Minimatch constructor also read.
+const copyOptions = (o) => {
+    const copy = {};
+    // oxlint-disable-next-line guard-for-in
+    for (const k in o)
+        copy[k] = o[k];
+    return copy;
+};
+const cachedMinimatch = (pattern, options) => {
+    const key = options ? optionsKey(options) : 0;
+    let mm = cache.get(key)?.get(pattern);
+    if (mm)
+        return mm;
+    mm =
+        oldCache.get(key)?.get(pattern) ??
+            new Minimatch(pattern, copyOptions(options));
+    const weight = cacheWeight(mm);
+    // too big to keep, so it is compiled again each time
+    if (weight > cacheMaxEntryWeight)
+        return mm;
+    if (cacheSize >= cacheMax ||
+        cacheTotalWeight + weight > cacheMaxWeight) {
+        oldCache = cache;
+        cache = new Map();
+        cacheSize = 0;
+        cacheTotalWeight = 0;
+    }
+    let byPattern = cache.get(key);
+    if (!byPattern)
+        cache.set(key, (byPattern = new Map()));
+    byPattern.set(pattern, mm);
+    cacheSize++;
+    cacheTotalWeight += weight;
     return mm;
 };
 /* c8 ignore start */
@@ -61225,7 +62253,10 @@ const esm_sep = defaultPlatform === 'win32' ? esm_path.win32.sep : esm_path.posi
 minimatch.sep = esm_sep;
 const GLOBSTAR = Symbol('globstar **');
 minimatch.GLOBSTAR = GLOBSTAR;
-const filter = (pattern, options = {}) => (p) => minimatch(p, pattern, options);
+const filter = (pattern, options) => {
+    let mm;
+    return (p) => (mm ??= cachedMinimatch(pattern, options)).match(p);
+};
 minimatch.filter = filter;
 const ext = (a, b = {}) => Object.assign({}, a, b);
 const esm_defaults = (def) => {
@@ -61272,9 +62303,56 @@ const braceExpand = (pattern, options = {}) => {
         // shortcut. no need to expand.
         return [pattern];
     }
-    return esm_expand(pattern, { max: options.braceExpandMax });
+    // brace-expansion turns each escaped backslash '\\' into a single '\',
+    // which then escapes the next character instead, and can turn an
+    // escaped magic character (for example '\\\*') into a live one.
+    // Double every pair, so an escaped backslash comes back out still
+    // escaped. The parity of each run of backslashes is unchanged.
+    let p = pattern.replace(/\\\\/g, '\\\\\\\\');
+    // brace-expansion does not know about [...] classes. In
+    // windowsPathsNoEscape mode, escape() writes a literal brace as '[{]'
+    // or '[}]'. Escape the brace for brace-expansion, which removes that
+    // backslash again, leaving '[{]' or '[}]'.
+    if (options.windowsPathsNoEscape || options[AWE_KEY] === false) {
+        p = p.replace(/\[([{}])\]/g, '[\\$1]');
+    }
+    return esm_expand(p, { max: options.braceExpandMax });
 };
 minimatch.braceExpand = braceExpand;
+// A numeric range with at least this many values is matched as one
+// pattern portion, rather than expanded. For a glob walk, that is
+// one directory read, in place of a stat for each value.
+const RANGE_MIN = 100;
+// a {lo..hi} range that is not escaped, and not a ${...} variable
+const rangeRe = /(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g;
+// true if a range mark in this portion is inside a `!(...)`,
+// `*(...)` or `+(...)` extglob. Those repeat or negate their
+// contents, so one Matcher for the whole range does not match the
+// same strings as the union of one pattern per value. For example,
+// `*({1..100})` would match `510` as `5` then `10`, and `!({1..100})`
+// would not match `5`, but every expanded pattern except `!(5)` does.
+// `@(...)` and `?(...)` are fine: they pick one value at most.
+const inRepeatOrNegExt = (portion, mark) => {
+    const stack = [];
+    for (let i = 0; i < portion.length; i++) {
+        const c = portion.charAt(i);
+        if (c === '\\') {
+            i++;
+        }
+        else if (c === mark) {
+            if (stack.some(t => t !== '@' && t !== '?'))
+                return true;
+        }
+        else if (portion.charAt(i + 1) === '(' && '!?+*@'.includes(c)) {
+            stack.push(c);
+            i++;
+        }
+        else if (c === ')') {
+            stack.pop();
+        }
+    }
+    return false;
+};
 const match = (list, pattern, options = {}) => {
     const mm = new Minimatch(pattern, options);
     list = list.filter(f => mm.match(f));
@@ -61349,6 +62427,33 @@ const literal = (pattern, noext) => {
         }
     }
     return lit;
+};
+// The matching engine compiles and walks extglobs recursively, so a
+// path portion with very many extglobs (nested, such as `*(*(*(a)))`,
+// or in a row, such as `?(a)?(a)?(a)`) can exhaust the call stack.
+// Portions with more than this many extglobs are rejected.
+const MAX_EXTGLOBS = 256;
+// The number of extglob openers, such as `*(`, in a path portion
+// pattern. Chars in a class are counted too, so this can be more than
+// the number of extglobs, but never less.
+const extglobCount = (pattern) => {
+    let n = 0;
+    for (let i = 0; i < pattern.length - 1; i++) {
+        const c = pattern.charAt(i);
+        if (c === '\\') {
+            i++;
+        }
+        else if ('+@!?*'.includes(c) && pattern.charAt(i + 1) === '(') {
+            n++;
+            i++;
+        }
+    }
+    return n;
+};
+const assertValidExtglobs = (pattern) => {
+    if (extglobCount(pattern) > MAX_EXTGLOBS) {
+        throw new TypeError('pattern has too many extglobs');
+    }
 };
 // True if the portion pattern has the same meaning as an alternative
 // inside `@(...)`. It must not have a `|` or `)` that is not in a
@@ -61516,20 +62621,21 @@ class Minimatch {
     #matchers = new Map();
     // parse() returns PENDING in place of a Matcher
     #pending = false;
+    // the char that marks numeric ranges in globSet, if any
+    #rangeMark;
     // the GlobstarParts of each pattern row, by start index and partial
     #globstarParts = new WeakMap();
     constructor(pattern, options = {}) {
         assertValidPattern(pattern);
         options = options || {};
         this.options = options;
-        this.maxGlobstarRecursion = options.maxGlobstarRecursion ?? 200;
+        this.maxGlobstarRecursion =
+            options.maxGlobstarRecursion ?? DEFAULT_GLOB_STAR_RECURSION_MAX;
         this.pattern = pattern;
         this.platform = options.platform || defaultPlatform;
         this.isWindows = this.platform === 'win32';
-        // avoid the annoying deprecation flag lol
-        const awe = ('allowWindow' + 'sEscape');
         this.windowsPathsNoEscape =
-            !!options.windowsPathsNoEscape || options[awe] === false;
+            !!options.windowsPathsNoEscape || options[AWE_KEY] === false;
         if (this.windowsPathsNoEscape) {
             this.pattern = this.pattern.replace(/\\/g, '/');
         }
@@ -61650,7 +62756,7 @@ class Minimatch {
         // step 1: figure out negation, etc.
         this.parseNegate();
         // step 2: expand braces
-        this.globSet = [...new Set(this.braceExpand())];
+        this.globSet = [...new Set(this.#expandBraces())];
         // step 3: now we have a set, so turn each one into a series of
         // path-portion matching patterns.
         // These will be Matchers, except in the case of "**", which is
@@ -61725,18 +62831,24 @@ class Minimatch {
         let merged = true;
         while (merged) {
             merged = false;
+            // a single row cannot be merged with anything
+            if (this.set.length < 2)
+                return;
+            let keys = this.#mergeKeys();
             const len = Math.max(0, ...this.set.map(r => r.length));
             for (let k = 0; k < len; k++) {
-                // the rows that are the same other than at portion k
+                // the rows that are the same other than at portion k, keyed
+                // by the ids of the parts before k and the parts after k,
+                // which are at most the number of rows
                 const groups = new Map();
+                const R = this.set.length + 1;
                 this.set.forEach((row, i) => {
                     if (!(row[k] instanceof Matcher || row[k] === PENDING) ||
                         !extSafe(this.globParts[i][k])) {
                         return;
                     }
-                    const parts = [...this.globParts[i]];
-                    parts[k] = '';
-                    const key = `${row.length}/${parts.join('/')}`;
+                    const { pre, suf } = keys[i];
+                    const key = pre[k] * R + suf[k + 1];
                     const g = groups.get(key);
                     if (g)
                         g.push(i);
@@ -61750,6 +62862,10 @@ class Minimatch {
                     const [first, ...rest] = g;
                     const alts = g.map(i => this.globParts[i][k]);
                     const glob = `@(${alts.join('|')})`;
+                    // merging is only an optimization, so leave the rows as they
+                    // are if the merged portion would have too many extglobs
+                    if (extglobCount(glob) > MAX_EXTGLOBS)
+                        continue;
                     this.globParts[first][k] = glob;
                     this.set[first][k] = this.parse(glob);
                     for (const i of rest)
@@ -61759,9 +62875,64 @@ class Minimatch {
                     merged = true;
                     this.set = this.set.filter((_, i) => !drop.has(i));
                     this.globParts = this.globParts.filter((_, i) => !drop.has(i));
+                    // every merge drops a row, so this happens at most once per row
+                    if (this.set.length < 2)
+                        return;
+                    keys = this.#mergeKeys();
                 }
             }
         }
+    }
+    // For each row, number ids for its prefixes and suffixes, such that
+    // pre[k] identifies parts[0..k) and suf[k] identifies parts[k..n).
+    // Two rows are the same other than at portion k exactly when they
+    // have the same pre[k] and suf[k + 1]. This is linear in the size of
+    // the rows, where joining the whole row for every k was quadratic.
+    #mergeKeys() {
+        const partIds = new Map();
+        const ids = this.globParts.map(parts => parts.map(s => {
+            let id = partIds.get(s);
+            if (id === undefined)
+                partIds.set(s, (id = partIds.size));
+            return id;
+        }));
+        // ids are only compared at the same k, so they are numbered per
+        // portion, with 0 for the empty prefix or suffix. Then they are
+        // at most the number of rows, and id * P + part id is a safe
+        // integer key for any set that fits in memory.
+        const P = partIds.size;
+        const len = Math.max(0, ...ids.map(r => r.length));
+        const keys = ids.map(r => ({
+            pre: [0],
+            suf: new Array(r.length + 1).fill(0),
+        }));
+        for (let k = 0; k < len; k++) {
+            const m = new Map();
+            ids.forEach((r, i) => {
+                if (k >= r.length)
+                    return;
+                const { pre } = keys[i];
+                const key = pre[k] * P + r[k];
+                let id = m.get(key);
+                if (id === undefined)
+                    m.set(key, (id = m.size + 1));
+                pre.push(id);
+            });
+        }
+        for (let k = len - 1; k >= 0; k--) {
+            const m = new Map();
+            ids.forEach((r, i) => {
+                if (k >= r.length)
+                    return;
+                const { suf } = keys[i];
+                const key = suf[k + 1] * P + r[k];
+                let id = m.get(key);
+                if (id === undefined)
+                    m.set(key, (id = m.size + 1));
+                suf[k] = id;
+            });
+        }
+        return keys;
     }
     // various transforms to equivalent pattern sets that are
     // faster to process in a filesystem walk.  The goal is to
@@ -62102,8 +63273,13 @@ class Minimatch {
     // **/*/<rest> -> */**/<rest> <== not valid because ** doesn't follow
     // this WOULD be allowed if ** did follow symlinks, or * didn't
     firstPhasePreProcess(globParts) {
-        // each **/.. split doubles the patterns, so stop at the brace max
-        const { braceExpandMax = 100_000 } = this.options;
+        // each **/.. split doubles the patterns, and adds a copy of the
+        // whole pattern. Throw if either gets too large. A partial split
+        // would match some paths and not others, depending on which rows
+        // the pass reached first.
+        const { braceExpandMax = DEFAULT_BRACE_EXPAND_MAX } = this.options;
+        let splitCells = 0;
+        const maxSplitCells = 1_000_000;
         let didSomething = false;
         do {
             didSomething = false;
@@ -62131,15 +63307,21 @@ class Minimatch {
                         p === '..' ||
                         !p2 ||
                         p2 === '.' ||
-                        p2 === '..' ||
-                        globParts.length >= braceExpandMax) {
+                        p2 === '..') {
                         continue;
+                    }
+                    // Check before changing parts or allocating the new row.
+                    const addedCells = parts.length - 1;
+                    if (globParts.length >= braceExpandMax ||
+                        splitCells + addedCells > maxSplitCells) {
+                        throw new RangeError(`optimizationLevel 2: too many patterns from '**/..'`);
                     }
                     didSomething = true;
                     // edit parts in place, and push the new one
                     parts.splice(gs, 1);
                     const other = parts.slice(0);
                     other[gs] = '**';
+                    splitCells += addedCells;
                     globParts.push(other);
                     gs--;
                 }
@@ -62184,77 +63366,59 @@ class Minimatch {
         return globParts;
     }
     // second phase: multi-pattern dedupes
-    // {<pre>/*/<rest>,<pre>/<p>/<rest>} -> <pre>/*/<rest>
     // {<pre>/<rest>,<pre>/<rest>} -> <pre>/<rest>
-    // {<pre>/**/<rest>,<pre>/<rest>} -> <pre>/**/<rest>
-    //
-    // {<pre>/**/<rest>,<pre>/**/<p>/<rest>} -> <pre>/**/<rest>
-    // ^-- not valid because ** doens't follow symlinks
+    // {<pre>/*/<rest>,<pre>/<p>/<rest>} -> <pre>/*/<rest>
     secondPhasePreProcess(globParts) {
-        // each pattern is compared to each other one, so skip this for
-        // large sets. The patterns match the same paths either way.
-        if (globParts.length > 1000)
-            return globParts;
-        for (let i = 0; i < globParts.length - 1; i++) {
-            for (let j = i + 1; j < globParts.length; j++) {
-                const matched = this.partsMatch(globParts[i], globParts[j], !this.preserveMultipleSlashes);
-                if (matched) {
-                    globParts[i] = [];
-                    globParts[j] = matched;
-                    break;
-                }
-            }
-        }
-        return globParts.filter(gs => gs.length);
-    }
-    partsMatch(a, b, emptyGSMatch = false) {
-        let ai = 0;
-        let bi = 0;
-        let result = [];
-        let which = '';
-        while (ai < a.length && bi < b.length) {
-            if (a[ai] === b[bi]) {
-                result.push(which === 'b' ? b[bi] : a[ai]);
-                ai++;
-                bi++;
-            }
-            else if (emptyGSMatch && a[ai] === '**' && b[bi] === a[ai + 1]) {
-                result.push(a[ai]);
-                ai++;
-            }
-            else if (emptyGSMatch && b[bi] === '**' && a[ai] === b[bi + 1]) {
-                result.push(b[bi]);
-                bi++;
-            }
-            else if (a[ai] === '*' &&
-                b[bi] &&
-                (this.options.dot || !b[bi].startsWith('.')) &&
-                b[bi] !== '**') {
-                if (which === 'b')
-                    return false;
-                which = 'a';
-                result.push(a[ai]);
-                ai++;
-                bi++;
-            }
-            else if (b[bi] === '*' &&
-                a[ai] &&
-                (this.options.dot || !a[ai].startsWith('.')) &&
-                a[ai] !== '**') {
-                if (which === 'a')
-                    return false;
-                which = 'b';
-                result.push(b[bi]);
-                ai++;
-                bi++;
-            }
-            else {
+        const keys = new Set();
+        const rows = globParts.filter(parts => {
+            const key = parts.join('/');
+            if (keys.has(key))
                 return false;
+            keys.add(key);
+            return true;
+        });
+        // A row is covered by another row that has `*` at some positions,
+        // and is the same at all others. Collect each distinct set of `*`
+        // positions, then look up each row with `*` put at those positions.
+        const stars = new Map();
+        for (const parts of rows) {
+            const s = [];
+            for (let i = 0; i < parts.length; i++) {
+                if (parts[i] === '*')
+                    s.push(i);
             }
+            if (s.length)
+                stars.set(s.join(','), s);
         }
-        // if we fall out of the loop, it means they two are identical
-        // as long as their lengths match
-        return a.length === b.length && result;
+        // Each row is checked against each set of `*` positions, so skip
+        // this if there are too many. The patterns match the same paths
+        // either way.
+        if (!stars.size || rows.length * stars.size > 100_000)
+            return rows;
+        const { dot } = this.options;
+        return rows.filter(parts => {
+            for (const s of stars.values()) {
+                if (s[s.length - 1] >= parts.length)
+                    continue;
+                const c = [...parts];
+                let ok = true;
+                let changed = false;
+                for (const i of s) {
+                    const p = parts[i];
+                    if (p === '*')
+                        continue;
+                    if (!p || p === '**' || (!dot && p.startsWith('.'))) {
+                        ok = false;
+                        break;
+                    }
+                    c[i] = '*';
+                    changed = true;
+                }
+                if (ok && changed && keys.has(c.join('/')))
+                    return false;
+            }
+            return true;
+        });
     }
     parseNegate() {
         if (this.nonegate)
@@ -62588,6 +63752,49 @@ class Minimatch {
     braceExpand() {
         return braceExpand(this.pattern, this.options);
     }
+    // Expand braces, except numeric ranges such as {0..999} with at
+    // least RANGE_MIN values. Each of those stays in its pattern as
+    // `<mark>0..999<mark>`, for the Matcher to test. If a range might
+    // be inside a [...] class, expand all of them instead.
+    #expandBraces() {
+        const { pattern } = this;
+        if (this.options.nobrace)
+            return this.braceExpand();
+        let code = 0xe000;
+        while (pattern.includes(String.fromCharCode(code))) {
+            if (++code > 0xf8ff)
+                return this.braceExpand();
+        }
+        const mark = String.fromCharCode(code);
+        let found = false;
+        const marked = pattern.replace(rangeRe, (m, lo, hi) => {
+            const a = Number(lo);
+            const b = Number(hi);
+            if (!Number.isSafeInteger(a) ||
+                !Number.isSafeInteger(b) ||
+                Math.abs(a - b) + 1 < RANGE_MIN) {
+                return m;
+            }
+            found = true;
+            return `${mark}${lo}..${hi}${mark}`;
+        });
+        if (!found)
+            return this.braceExpand();
+        const set = braceExpand(marked, this.options);
+        for (const p of set) {
+            for (const portion of p.split('/')) {
+                const c = portion.indexOf('[');
+                if (c !== -1 && c < portion.lastIndexOf(mark)) {
+                    return this.braceExpand();
+                }
+                if (!this.options.noext && inRepeatOrNegExt(portion, mark)) {
+                    return this.braceExpand();
+                }
+            }
+        }
+        this.#rangeMark = mark;
+        return set;
+    }
     parse(pattern) {
         assertValidPattern(pattern);
         const options = this.options;
@@ -62597,7 +63804,10 @@ class Minimatch {
         if (pattern === '')
             return '';
         const { nocase, nocaseMagicOnly, noext = false, dot, normalize, } = options;
-        const lit = literal(pattern, noext);
+        const rangeMark = this.#rangeMark;
+        const lit = rangeMark && pattern.includes(rangeMark) ?
+            undefined
+            : literal(pattern, noext);
         // in nocase mode, a literal with cased chars still needs a
         // Matcher, unless nocaseMagicOnly is set.
         if (lit !== undefined &&
@@ -62610,7 +63820,15 @@ class Minimatch {
             return PENDING;
         let m = this.#matchers.get(pattern);
         if (!m) {
-            m = new Matcher(pattern, { nocase, noext, dot, normalize });
+            if (!noext)
+                assertValidExtglobs(pattern);
+            m = new Matcher(pattern, {
+                nocase,
+                noext,
+                dot,
+                normalize,
+                ...(rangeMark && { rangeMark }),
+            });
             this.#matchers.set(pattern, m);
         }
         return m;
