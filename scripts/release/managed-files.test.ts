@@ -23,12 +23,14 @@ describe('release-managed files', () => {
   it('allows only release preparation files', () => {
     expect(RELEASE_MANAGED_FILES).toEqual([
       'CHANGELOG.md',
+      'README.md',
       'dist/index.js',
       'package-lock.json',
       'package.json',
     ]);
     expect(unexpectedReleaseFiles([
       ' M CHANGELOG.md',
+      ' M README.md',
       ' M dist/index.js',
       ' M package-lock.json',
       ' M package.json',
@@ -38,21 +40,21 @@ describe('release-managed files', () => {
 
   it('reports unexpected, untracked, duplicate, and renamed paths once', () => {
     expect(unexpectedReleaseFiles([
-      ' M README.md',
+      ' M CONTRIBUTING.md',
       '?? notes.txt',
-      ' M README.md',
+      ' M CONTRIBUTING.md',
       'R  docs/old.md -> docs/new.md',
       ' M package.json',
     ].join('\n'))).toEqual([
-      'README.md',
+      'CONTRIBUTING.md',
       'docs/new.md',
       'notes.txt',
     ]);
   });
 
   it('throws a precise error for unmanaged release changes', () => {
-    expect(() => assertOnlyReleaseManagedFilesChanged(' M README.md\n M src/main.ts\n')).toThrow(
-      'Release preparation changed unmanaged file(s): README.md, src/main.ts',
+    expect(() => assertOnlyReleaseManagedFilesChanged(' M CONTRIBUTING.md\n M src/main.ts\n')).toThrow(
+      'Release preparation changed unmanaged file(s): CONTRIBUTING.md, src/main.ts',
     );
   });
 
@@ -66,8 +68,8 @@ describe('release-managed files', () => {
     expect(() => checkReleaseManagedFiles(runtime({
       status: 0,
       stderr: '',
-      stdout: ' M README.md\n',
-    }))).toThrow('Release preparation changed unmanaged file(s): README.md');
+      stdout: ' M CONTRIBUTING.md\n',
+    }))).toThrow('Release preparation changed unmanaged file(s): CONTRIBUTING.md');
   });
 
   it('reports git status failures', () => {

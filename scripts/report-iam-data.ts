@@ -1,12 +1,27 @@
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 
 import {
   createIamDataReport,
+  updateIamCatalogReadme,
   writeIamDataReport,
 } from './release/iam-data-report.js';
 
 try {
-  const report = createIamDataReport(resolve(import.meta.dirname, '..'));
+  const [operation, releaseVersion, ...extraArguments] = process.argv.slice(2);
+  if (operation !== undefined && (
+    operation !== '--update-readme' ||
+    releaseVersion === undefined ||
+    !/^[0-9]+\.[0-9]+\.[0-9]+$/.test(releaseVersion) ||
+    extraArguments.length > 0
+  )) {
+    throw new Error('Usage: npm run release:report-iam-data [-- --update-readme X.Y.Z]');
+  }
+
+  const repositoryRoot = resolve(import.meta.dirname, '..');
+  const report = createIamDataReport(repositoryRoot);
+  if (releaseVersion !== undefined) {
+    updateIamCatalogReadme(join(repositoryRoot, 'README.md'), releaseVersion, report);
+  }
   writeIamDataReport(report, {
     ...(process.env.GITHUB_OUTPUT === undefined
       ? {}

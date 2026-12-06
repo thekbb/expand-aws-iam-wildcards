@@ -1,4 +1,4 @@
-import { appendFileSync, readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import {
@@ -50,6 +50,27 @@ export function createIamDataReport(
     serviceCount: Object.keys(catalog.serviceDocSlugs).length,
     version: installedPackage.version,
   };
+}
+
+export function updateIamCatalogReadme(
+  readmePath: string,
+  releaseVersion: string,
+  report: IamDataReport,
+): void {
+  const readme = readFileSync(readmePath, 'utf8');
+  const catalogBlock = /^(<!-- release-iam-catalog:start -->)(\r?\n)[\s\S]*?^(<!-- release-iam-catalog:end -->)$/m;
+  if (!catalogBlock.test(readme)) {
+    throw new Error(`Missing IAM catalog markers in ${readmePath}`);
+  }
+
+  const actionCount = report.actionCount.toLocaleString('en-US');
+  const serviceCount = report.serviceCount.toLocaleString('en-US');
+  const summary = `As of release v${releaseVersion}, the action bundle includes ` +
+    `${actionCount} IAM actions across ${serviceCount} AWS services.`;
+  const updated = readme.replace(catalogBlock, `$1$2${summary}$2$3`);
+  if (updated !== readme) {
+    writeFileSync(readmePath, updated, 'utf8');
+  }
 }
 
 export function writeIamDataReport(

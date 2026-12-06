@@ -237,10 +237,10 @@ npm run release -- "$VERSION"
 
 The command dispatches `Prepare Release` and watches it to completion. That
 workflow installs from the lockfile, reports the IAM-data version and catalog
-counts, runs the release checks, finalizes the changelog, updates package
-metadata, builds `dist/index.js` on Ubuntu, and opens
-`release-candidate/v$VERSION`. The candidate is limited to `CHANGELOG.md`,
-`dist/index.js`, `package.json`, and `package-lock.json`.
+counts, updates the release version and counts in the README, runs the release
+checks, finalizes the changelog, updates package metadata, builds `dist/index.js`
+on Ubuntu, and opens `release-candidate/v$VERSION`. The candidate is limited to
+`CHANGELOG.md`, `README.md`, `dist/index.js`, `package.json`, and `package-lock.json`.
 
 Review and merge that pull request in the GitHub interface. Return to the
 release command and press Enter. If the original command is no longer running,
