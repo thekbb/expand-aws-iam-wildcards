@@ -8,6 +8,10 @@ An IAM wildcard in a pull request can hide a much larger permission change.
 This action expands wildcards added by the pull request and posts an inline
 comment listing the matching AWS actions.
 
+<!-- release-iam-catalog:start -->
+As of release v2.4.0, the action bundle includes 23,216 IAM actions across 465 AWS services.
+<!-- release-iam-catalog:end -->
+
 This action reads the PR diff through the GitHub API and links each result to the AWS
 Service Authorization Reference. It does not need AWS credentials or check out
 the repository.

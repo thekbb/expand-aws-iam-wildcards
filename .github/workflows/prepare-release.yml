@@ -52,9 +52,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Report locked IAM data
+      - name: Report locked IAM data and update README
         id: iam_data
-        run: npm run release:report-iam-data
+        env:
+          VERSION: ${{ inputs.version }}
+        run: npm run release:report-iam-data -- --update-readme "$VERSION"
 
       - name: Lint
         run: npm run lint
@@ -101,10 +103,11 @@ jobs:
             Uses locked [`@cloud-copilot/iam-data@${{ steps.iam_data.outputs.version }}`](https://www.npmjs.com/package/@cloud-copilot/iam-data/v/${{ steps.iam_data.outputs.version }}) with
             `${{ steps.iam_data.outputs.action_count }}` actions across
             `${{ steps.iam_data.outputs.service_count }}` services, generates
-            the release bundle on Ubuntu, and updates package metadata for
+            the release bundle on Ubuntu, and updates the README and package metadata for
             `v${{ inputs.version }}`.
           add-paths: |
             CHANGELOG.md
+            README.md
             dist/index.js
             package-lock.json
             package.json

@@ -2,6 +2,7 @@ import { type ReleaseRuntime, runChecked } from './command.js';
 
 export const RELEASE_MANAGED_FILES = [
   'CHANGELOG.md',
+  'README.md',
   'dist/index.js',
   'package-lock.json',
   'package.json',

@@ -3,7 +3,9 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  statSync,
   symlinkSync,
+  utimesSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,6 +16,7 @@ import { LOCKED_CATALOG_MINIMUMS } from '../iam-data/catalog.js';
 import {
   createIamDataReport,
   type IamDataReport,
+  updateIamCatalogReadme,
   writeIamDataReport,
 } from './iam-data-report.js';
 import { IAM_DATA_PACKAGE } from './iam-data.js';
@@ -109,6 +112,67 @@ describe('createIamDataReport', () => {
         directory,
         { actionCount: 2, serviceCount: 1 },
       )).toThrow('IAM catalog has 1 actions; expected at least 2');
+    });
+  });
+});
+
+describe('updateIamCatalogReadme', () => {
+  const report = { actionCount: 23_216, serviceCount: 465, version: '0.22.1' };
+
+  it('refreshes the version and counts in place on each release', () => {
+    withFixture((directory) => {
+      const readmePath = join(directory, 'README.md');
+      const template = [
+        '# Expand AWS IAM Wildcards',
+        '',
+        '<!-- release-iam-catalog:start -->',
+        'Previous release summary.',
+        '<!-- release-iam-catalog:end -->',
+        '',
+        '## Quick start',
+        '',
+      ].join('\n');
+      writeFile(readmePath, template);
+
+      updateIamCatalogReadme(readmePath, '2.4.0', report);
+      updateIamCatalogReadme(readmePath, '2.5.0', { ...report, actionCount: 24_000, serviceCount: 470 });
+
+      expect(readFileSync(readmePath, 'utf8')).toBe(template.replace(
+        'Previous release summary.',
+        'As of release v2.5.0, the action bundle includes 24,000 IAM actions across 470 AWS services.',
+      ));
+    });
+  });
+
+  it('fails without changing the README when the closing marker is missing', () => {
+    withFixture((directory) => {
+      const readmePath = join(directory, 'README.md');
+      const readme = '<!-- release-iam-catalog:start -->\nPrevious release summary.\n\n## Quick start\n';
+      writeFile(readmePath, readme);
+
+      expect(() => updateIamCatalogReadme(readmePath, '2.4.0', report)).toThrow(
+        `Missing IAM catalog markers in ${readmePath}`,
+      );
+      expect(readFileSync(readmePath, 'utf8')).toBe(readme);
+    });
+  });
+
+  it('skips rewriting the README when the release summary already matches', () => {
+    withFixture((directory) => {
+      const readmePath = join(directory, 'README.md');
+      writeFile(readmePath, [
+        '<!-- release-iam-catalog:start -->',
+        'As of release v2.4.0, the action bundle includes 23,216 IAM actions across 465 AWS services.',
+        '<!-- release-iam-catalog:end -->',
+        '',
+      ].join('\n'));
+      const oldTimestamp = new Date('2020-01-01T00:00:00Z');
+      utimesSync(readmePath, oldTimestamp, oldTimestamp);
+      const originalMtime = statSync(readmePath).mtimeMs;
+
+      updateIamCatalogReadme(readmePath, '2.4.0', report);
+
+      expect(statSync(readmePath).mtimeMs).toBe(originalMtime);
     });
   });
 });
