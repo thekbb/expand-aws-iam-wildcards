@@ -225,7 +225,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development and release operation.
 ## Credits
 
 AWS action data comes from
-[@cloud-copilot/iam-data](https://github.com/cloud-copilot/iam-data), pinned in
+[@actsecurity/iam-data](https://github.com/act-security-labs/iam-data), pinned in
 package metadata and bundled at build time.
 
 <!-- markdownlint-disable MD013 -->

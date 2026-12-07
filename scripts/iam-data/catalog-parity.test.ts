@@ -5,13 +5,12 @@ import { getActionDocUrl } from '../../src/docs.js';
 import { expandIamAction } from '../../src/expand.js';
 import { IAM_ACTIONS } from '../../src/iam-actions.js';
 import { ACTION_DOC_SLUGS, SERVICE_DOC_SLUGS } from '../../src/service-doc-slugs.js';
+import { installedIamDataDirectory } from '../release/iam-data.js';
 import { assertIamCatalog, LOCKED_CATALOG_MINIMUMS } from './catalog.js';
 import { readIamCatalog } from './generator.js';
 
 const repositoryRoot = resolve(import.meta.dirname, '../..');
-const lockedCatalog = readIamCatalog(
-  resolve(repositoryRoot, 'node_modules/@cloud-copilot/iam-data/data'),
-);
+const lockedCatalog = readIamCatalog(installedIamDataDirectory(repositoryRoot));
 const generatedSourceCatalog = {
   actions: IAM_ACTIONS,
   actionDocSlugs: ACTION_DOC_SLUGS,

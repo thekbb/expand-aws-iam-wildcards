@@ -207,7 +207,7 @@ describe('writeIamDataReport', () => {
         '## Locked IAM catalog',
       );
       expect(readFileSync(summaryPath, 'utf8')).toContain(
-        '| @cloud-copilot/iam-data | 0.21.202608201 | 21234 | 456 |',
+        `| ${IAM_DATA_PACKAGE} | 0.21.202608201 | 21234 | 456 |`,
       );
     });
   });

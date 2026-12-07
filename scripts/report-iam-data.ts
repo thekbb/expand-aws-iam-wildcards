@@ -1,5 +1,6 @@
 import { join, resolve } from 'node:path';
 
+import { IAM_DATA_PACKAGE } from './release/iam-data.js';
 import {
   createIamDataReport,
   updateIamCatalogReadme,
@@ -31,7 +32,7 @@ try {
       : { githubSummaryPath: process.env.GITHUB_STEP_SUMMARY }),
   });
   console.log(
-    `Using @cloud-copilot/iam-data ${report.version}: ` +
+    `Using ${IAM_DATA_PACKAGE} ${report.version}: ` +
     `${report.actionCount} actions across ${report.serviceCount} services.`,
   );
 } catch (error) {

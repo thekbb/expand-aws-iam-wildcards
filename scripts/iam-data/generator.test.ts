@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import { installedIamDataDirectory } from '../release/iam-data.js';
 import { generateIamData, validateGeneratorOutputDirectory } from './generator.js';
 
 function withFixture<T>(useFixture: (directory: string) => T): T {
@@ -80,7 +81,7 @@ describe('generateIamData', () => {
   it('generates the locked IAM package byte-for-byte identically twice', () => {
     withFixture((temporaryDirectory) => {
       const repositoryRoot = resolve(import.meta.dirname, '../..');
-      const dataDirectory = join(repositoryRoot, 'node_modules/@cloud-copilot/iam-data/data');
+      const dataDirectory = installedIamDataDirectory(repositoryRoot);
       const firstOutput = join(temporaryDirectory, 'first');
       const secondOutput = join(temporaryDirectory, 'second');
 
