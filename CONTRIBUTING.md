@@ -54,7 +54,7 @@ paths, fallback permissions and truncation, and protected stale comments.
 
 Each build copies the TypeScript source into an ignored workspace, replaces the
 tracked IAM modules there with data from the locked
-`@cloud-copilot/iam-data` package, validates the catalog, and compiles through
+`@actsecurity/iam-data` package, validates the catalog, and compiles through
 the repository-local `ncc` executable. The workspace is removed afterward.
 `npm run build` replaces `dist/index.js` only after that isolated build succeeds.
 `npm run build:check` rebuilds twice and compares both results with the
@@ -149,7 +149,7 @@ current machine marker when their diff anchor is reused.
 ## Updating IAM Data
 
 IAM data is updated through normal dependency pull requests. Dependabot may
-raise `@cloud-copilot/iam-data` updates, and those pull requests should show the
+raise `@actsecurity/iam-data` updates, and those pull requests should show the
 exact version in both `package.json` and `package-lock.json`.
 
 Generated IAM catalog modules are not committed. A dependency update pull

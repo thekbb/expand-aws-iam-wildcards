@@ -5,6 +5,7 @@
 import { resolve } from 'node:path';
 
 import { generateIamData } from './iam-data/generator.js';
+import { installedIamDataDirectory } from './release/iam-data.js';
 
 const repositoryRoot = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -18,7 +19,7 @@ try {
     ? resolve(repositoryRoot, 'src')
     : resolve(repositoryRoot, args[1]);
   const result = generateIamData({
-    dataDirectory: resolve(repositoryRoot, 'node_modules/@cloud-copilot/iam-data/data'),
+    dataDirectory: installedIamDataDirectory(repositoryRoot),
     outputDirectory,
     repositoryRoot,
   });

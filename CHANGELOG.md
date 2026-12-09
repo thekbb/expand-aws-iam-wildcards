@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [UNRELEASED]
 
+### Changed
+
+- Switch the AWS IAM catalog dependency to `@actsecurity/iam-data`, keeping version `0.22.202611281`.
+- Update the README in each release preparation pull request with the release
+  version and the number of IAM actions and AWS services in the bundle.
+
 ## [2.4.0] - 2026-12-06
 
 ### Changed
