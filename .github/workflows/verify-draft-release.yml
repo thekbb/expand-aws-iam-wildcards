@@ -83,7 +83,7 @@ jobs:
 
           bash scripts/verify-github-commit.sh "$GITHUB_REPOSITORY" "$tag_commit"
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '24.19.0'
           cache: 'npm'
