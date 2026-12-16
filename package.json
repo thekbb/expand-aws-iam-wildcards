@@ -43,7 +43,7 @@
     "minimatch": "^11.0.3"
   },
   "devDependencies": {
-    "@actsecurity/iam-data": "0.22.202611281",
+    "@actsecurity/iam-data": "0.22.202612021",
     "@eslint/js": "^10.0.1",
     "@types/node": "^25.2.1",
     "@vercel/ncc": "~0.45.0",
